@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Shop All — THE EGYPTIAN KING</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/06443Tdn/khawaga-logo-white-bg.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <!-- ===== FIREBASE SDK (Moved to top so it loads before the page) ===== -->
@@ -294,6 +295,8 @@
         .product-card:hover .quick-add { transform: translateY(0); }
         .quick-add:hover { background: var(--accent); }
 
+        .model-thumbnails { display:flex; gap:6px; overflow-x:auto; margin:0 0 0.75rem; scrollbar-width:thin; }
+        .model-thumbnails img { width:48px; height:58px; object-fit:cover; flex:0 0 auto; border:1px solid var(--border); border-radius:2px; }
         .product-info { padding: 0 0.25rem; }
         .product-title {
             font-size: 0.95rem; font-weight: 700;
@@ -483,7 +486,7 @@
     <header id="main-header">
         <div class="nav-left"></div>
         <a href="index.html" class="brand-logo">
-            <img src="https://i.postimg.cc/N0g8X9mx/logo-words-transparent.png" alt="The Egyptian King" class="logo-img">
+            <img src="https://i.postimg.cc/njnhFzsL/khawaga-logo-no-bg.png" alt="The Egyptian King" class="logo-img">
         </a>
 
         <div class="nav-actions">
@@ -735,38 +738,295 @@
 
         // ===== Products Data (All 24 Items Included) =====
         const rawProducts = [
-            { id: 1, name: "5amarty baladi Hoodie", price: 950, rating: 4.8, reviews: 124, img: "https://i.postimg.cc/TY3Zx8MX/Add-a-subheading-12.png" },
-            { id: 2, name: "2ahaan el 2asab", price: 950, rating: 4.6, reviews: 89, img: "https://i.postimg.cc/fRgTxjsk/Add-a-subheading-11.png" },
-            { id: 3, name: "2awraka wa2fa Hoodie", price: 950, rating: 4.9, reviews: 201, img: "https://i.postimg.cc/C1mt9JKw/Add-a-subheading-10.png" },
-            { id: 4, name: "2ahwa masreya Hoodie", price: 950, rating: 4.3, reviews: 45, img: "https://i.postimg.cc/GpP6xbwg/Add-a-subheading-9.png" },
-            { id: 5, name: "Forn balady Hoodie", price: 950, rating: 4.7, reviews: 155, img: "https://i.postimg.cc/gcMF7cwD/Add-a-subheading-8.png" },
-            { id: 6, name: "Malekt 3omry Hoodie", price: 950, rating: 4.2, reviews: 32, img: "https://i.postimg.cc/500V5LHd/Add-a-subheading-7.png" },
-            { id: 8, name: "radyo 3ala el ba7r Hoodie", price: 950, rating: 4.8, reviews: 110, img: "https://i.postimg.cc/05zq45b6/Add-a-subheading-2.png" },
-            { id: 7, name: "masr om el donya Hoodie", price: 950, rating: 4.5, reviews: 78, img: "https://i.postimg.cc/3wmp8QSr/Add-a-subheading-6.png" }, 
-            { id: 9, name: "7aflet share3 Hoodie", price: 980, rating: 5.0, reviews: 312, img: "https://i.postimg.cc/MHQNpTQb/Add-a-subheading-3.png" },
-            { id: 10, name: "sou2 el 8alaaba Hoodie", price: 950, rating: 4.6, reviews: 65, img: "https://i.postimg.cc/8zH35xjW/Add-a-subheading-4.png" },
-            { id: 11, name: "2aa5r malek Hoodie", price: 950, rating: 4.4, reviews: 29, img: "https://i.postimg.cc/s2HNPSP7/Add-a-subheading-5.png" },
-            { id: 12, name: "Rewayet El 3omr Hoodie", price: 950, rating: 4.9, reviews: 140, img: "https://i.postimg.cc/ZKC1zyjb/Untitled-design.png" },
-            { id: 13, name: "3esh w mal7 Hoodie", price: 950, rating: 5.0, reviews: 456, img: "https://i.postimg.cc/RZ4BDMW0/Untitled-design-8.png" },
-            { id: 14, name: "8azl banaat Hoodie", price: 950, rating: 4.9, reviews: 256, img: "https://i.postimg.cc/qv0qz0Jb/Untitled-design-2.png" },
-            { id: 15, name: "yomak 3asal Hoodie", price: 950, rating: 4.7, reviews: 416, img: "https://i.postimg.cc/4xdC8FBJ/Untitled-design-3.png" },
-            { id: 16, name: "safynet el bo7era Hoodie", price: 950, rating: 4.9, reviews: 456, img: "https://i.postimg.cc/htkn3Rv7/Untitled-design-4.png" },
-            { id: 18, name: "Basic H Core — Black", price: 900, rating: 4.0, reviews: 88, img: "https://i.postimg.cc/jjkWqJMt/Add-a-subheading-1.png" },
-            { id: 19, name: "Basic H Core — Grey", price: 900, rating: 4.4, reviews: 88, img: "https://i.postimg.cc/3rGy7NpV/663e9920-b6b9-4d91-a767-09e60a6b1acd-cleanup.png" },
-            { id: 20, name: "Basic H Core — Pink", price: 900, rating: 4.6, reviews: 88, img: "https://i.postimg.cc/d0D1fVwf/f64904bd-8528-4978-ab56-e81fdb0d52b8-Photoroom.png" },
-            { id: 21, name: "Basic H Core — Brown", price: 900, rating: 4.6, reviews: 118, img: "https://i.postimg.cc/kGPgDNK3/31b86ef0-140e-47c7-85bd-9be725e3a658-Photoroom.png" },
-            { id: 22, name: "Basic H Core — White", price: 900, rating: 4.1, reviews: 116, img: "https://i.postimg.cc/dtv0YBJG/efebf771-41d0-46da-94d9-b2d7b409ff2d-Photoroom.png" },
-            { id: 23, name: "Basic H Core — Parchment", price: 900, rating: 4.9, reviews: 116, img: "https://i.postimg.cc/1t7wnjM6/f280669e-3ee5-4a09-b482-77686d9737fd.jpg" },
-            { id: 24, name: "Basic H Core — Sage Green", price: 900, rating: 5.0, reviews: 116, img: "https://i.postimg.cc/fbWT1jQP/505271d6-08b6-4ee7-b794-39724af608fc.jpg" },
-            { id: 25, name: "Basic H Core — Tand", price: 900, rating: 5.0, reviews: 116, img: "https://i.postimg.cc/hjYQP7P5/3d48799a-a54f-4dfd-8222-bd11ae69ffa9.jpg" }
+            {
+                "id": 1,
+                "name": "2aa5r Malek Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/zyRBp4ZF/2aa5r-malek-Hoodieimage.png",
+                "models": [
+                    "https://i.postimg.cc/64r18ysL/1st-model-pic-for-2aa5r-malek.png",
+                    "https://i.postimg.cc/fScgVJ4Y/2nd-model-pic-for-2aa5r-malek.png",
+                    "https://i.postimg.cc/n94wXC8G/3rd-model-pic-for-2aa5r-malek.png",
+                    "https://i.postimg.cc/hQL3XfFL/4th-model-pic-for-2aa5r-malek.png"
+                ]
+            },
+            {
+                "id": 2,
+                "name": "Umm Kulthoum Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/d7P0fnJP/2om-kalthoum-Hoodieimage.png",
+                "models": [
+                    "https://i.postimg.cc/RJ7bWNrg/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
+                    "https://i.postimg.cc/PvsRf17P/2nd-model-pic-for-2om-kalthoum.png",
+                    "https://i.postimg.cc/Zv8DWCkD/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
+                ]
+            },
+            {
+                "id": 3,
+                "name": "7aflet Share3 Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/3yXwQpw7/7aflet-share3-Hoodieimage.png",
+                "models": [
+                    "https://i.postimg.cc/m1f5Z7nh/1st-model-pic-for-radio-3ala-el-ba7r-7aflet-share3.png",
+                    "https://i.postimg.cc/BP9VZ2zb/2nd-model-pic-for-7aflet-share3.png",
+                    "https://i.postimg.cc/xNvFXcrx/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
+                ]
+            },
+            {
+                "id": 4,
+                "name": "Ghazl Banaat Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/mzTgLDcz/8azl-banaat-hoodie.png",
+                "models": [
+                    "https://i.postimg.cc/RJ7bWNrg/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
+                    "https://i.postimg.cc/zbRQ1xxJ/2nd-model-pic-for-8azl-banat.png"
+                ]
+            },
+            {
+                "id": 5,
+                "name": "Hall of Fame Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/DWkzN5nN/Hall-Of-Fame-Hoodie.png",
+                "models": [
+                    "https://i.postimg.cc/rRXPy5Hx/1st-model-pic-for-el-sfyncs-hall-of-fame.png",
+                    "https://i.postimg.cc/ctyb1fzg/2nd-model-pic-for-hall-of-fame.png",
+                    "https://i.postimg.cc/fSnrWYPX/3rd-model-pic-for-el-sfyncs-hall-of-fame.png",
+                    "https://i.postimg.cc/xNvFXcrx/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
+                ]
+            },
+            {
+                "id": 6,
+                "name": "Kayro El 2adyma Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/VdhvqmTS/kayro-el-2adyma-Hoodie.png",
+                "models": [
+                    "https://i.postimg.cc/2LQX1VpT/2nd-model-pic-for-kayro-el-gedyda.png",
+                    "https://i.postimg.cc/xNvFXcrx/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
+                ]
+            },
+            {
+                "id": 7,
+                "name": "Maleket 3omry Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/NKrMbZqD/Malekt-3omry-Hoodieimage.png",
+                "models": [
+                    "https://i.postimg.cc/PvWFCPGY/1st-model-pic-for-maleket-3omry-masr-om-el-donya.png",
+                    "https://i.postimg.cc/30XbkdM0/2nd-model-pic-for-maleket-3omry.png",
+                    "https://i.postimg.cc/0KYHzbgS/3rd-model-pic-for-maleket-3omry-masr-om-el-donya.png",
+                    "https://i.postimg.cc/9w5nXykd/4th-model-pic-for-maleket-3omry-masr-om-el-donya.png"
+                ]
+            },
+            {
+                "id": 8,
+                "name": "Masr Om El Donya Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/QBGMzShQ/masr-om-el-donya-Hoodieimage.png",
+                "models": [
+                    "https://i.postimg.cc/PvWFCPGY/1st-model-pic-for-maleket-3omry-masr-om-el-donya.png",
+                    "https://i.postimg.cc/64Jm6CPC/2nd-model-pic-for-masr-om-el-donya.png",
+                    "https://i.postimg.cc/0KYHzbgS/3rd-model-pic-for-maleket-3omry-masr-om-el-donya.png",
+                    "https://i.postimg.cc/9w5nXykd/4th-model-pic-for-maleket-3omry-masr-om-el-donya.png"
+                ]
+            },
+            {
+                "id": 9,
+                "name": "Radio 3ala El Ba7r Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/JyVhFKRM/radyo-3ala-el-ba7r-Hoodieimage.png",
+                "models": [
+                    "https://i.postimg.cc/m1f5Z7nh/1st-model-pic-for-radio-3ala-el-ba7r-7aflet-share3.png",
+                    "https://i.postimg.cc/n9bPVqWL/2nd-model-pic-for-radio-3ala-el-ba7r.png",
+                    "https://i.postimg.cc/xNvFXcrx/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
+                ]
+            },
+            {
+                "id": 10,
+                "name": "Rewayet El 3omr Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/Ny60vT0f/Rewayet-El-3omr-Hoodie.png",
+                "models": [
+                    "https://i.postimg.cc/06GPDdgR/1st-model-pic-for-rwayet-el-3omr.png",
+                    "https://i.postimg.cc/RJ5DCwYv/2nd-model-pic-for-rwayet-el-3omr.png",
+                    "https://i.postimg.cc/1VhjRDd9/3rd-model-pic-for-rwayet-el-3omr.png",
+                    "https://i.postimg.cc/YLKs2QPr/4th-model-pic-for-rwayet-el-3omr.png"
+                ]
+            },
+            {
+                "id": 11,
+                "name": "Sou2 El 8alaba Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/CZGKpDK1/sou2-el-8alaaba-Hoodie.png",
+                "models": [
+                    "https://i.postimg.cc/RJ7bWNrg/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
+                    "https://i.postimg.cc/wR8GxDrg/2nd-model-pic-for-sou2-el-8alaba.png",
+                    "https://i.postimg.cc/Zv8DWCkD/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
+                ]
+            },
+            {
+                "id": 12,
+                "name": "Yomak 3asal Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/2bCSk6qn/yomak-3asal-hoodie.png",
+                "models": [
+                    "https://i.postimg.cc/RJ7bWNrg/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
+                    "https://i.postimg.cc/ft0Ph88W/2nd-model-pic-for-yomak-3asal.png",
+                    "https://i.postimg.cc/Zv8DWCkD/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
+                ]
+            },
+            {
+                "id": 13,
+                "name": "Zkrayaat El Syf Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/R350YGvz/zkrayaat-el-syf-Hoodie.png",
+                "models": [
+                    "https://i.postimg.cc/ctyb1fz8/first-model-pic-for-zkrayat-el-syf.png",
+                    "https://i.postimg.cc/305cr2q0/2ns-model-pic-for-zkrayat-el-syf.png",
+                    "https://i.postimg.cc/Tp2Lw1D3/3rd-model-pic-for-zkrayat-el-syf.png"
+                ]
+            },
+            {
+                "id": 14,
+                "name": "El Sfyncs Hoodie",
+                "price": 950,
+                "rating": 0,
+                "reviews": 0,
+                "category": "hoodies",
+                "img": "https://i.postimg.cc/c6RwCPkj/el-sfyncs-hoodie.png",
+                "models": [
+                    "https://i.postimg.cc/rRXPy5Hx/1st-model-pic-for-el-sfyncs-hall-of-fame.png",
+                    "https://i.postimg.cc/k6tHdTTg/2nd-model-pic-for-el-sfyncs.png",
+                    "https://i.postimg.cc/fSnrWYPX/3rd-model-pic-for-el-sfyncs-hall-of-fame.png"
+                ]
+            },
+            {
+                "id": 15,
+                "name": "Baggy Basic Sweat Pants — Black",
+                "price": 900,
+                "rating": 0,
+                "reviews": 0,
+                "category": "pants",
+                "img": "https://i.postimg.cc/xXbCgBDK/Baggy-Basic-Sweat-Pants-Black.png",
+                "models": [
+                    "https://i.postimg.cc/tZVcHBBp/1st-model-pic-for-Baggy-Basic-Sweat-Pants-Black.png",
+                    "https://i.postimg.cc/G8sf1XXn/2nd-model-pic-for-Baggy-Basic-Sweat-Pants-Black.png",
+                    "https://i.postimg.cc/1nNdZvvP/3rd-model-pic-for-Baggy-Basic-Sweat-Pants-Black.png"
+                ]
+            },
+            {
+                "id": 16,
+                "name": "Baggy Basic Sweat Pants — Pink",
+                "price": 900,
+                "rating": 0,
+                "reviews": 0,
+                "category": "pants",
+                "img": "https://i.postimg.cc/ZWyRjXtF/Baggy-Basic-Sweat-Pants-Pink.png",
+                "models": [
+                    "https://i.postimg.cc/mzFnGmmG/1st-model-pic-for-Baggy-Basic-Sweat-Pants-Pink.png",
+                    "https://i.postimg.cc/tZVcHB2L/2nd-model-pic-for-Baggy-Basic-Sweat-Pants-Pink.png"
+                ]
+            },
+            {
+                "id": 17,
+                "name": "Baggy Burgundy Stripe Pants",
+                "price": 900,
+                "rating": 0,
+                "reviews": 0,
+                "category": "pants",
+                "img": "https://i.postimg.cc/v46BXCF1/Baggy-Burgundy-Stripe-Pants.png",
+                "models": [
+                    "https://i.postimg.cc/bD25jm3V/1st-model-pic-for-Baggy-Burgundy-Stripe-Pants.png",
+                    "https://i.postimg.cc/5YFrMsnG/2nd-model-pic-for-Baggy-Burgundy-Stripe-Pants.png",
+                    "https://i.postimg.cc/sQZLRTwL/4th-model-pic-for-Baggy-Burgundy-Stripe-Pants.png"
+                ]
+            },
+            {
+                "id": 18,
+                "name": "Baggy Ice Blue Wide Pants",
+                "price": 900,
+                "rating": 0,
+                "reviews": 0,
+                "category": "pants",
+                "img": "https://i.postimg.cc/GHftFdN2/Baggy-Ice-Blue-Wide-Pants.png",
+                "models": [
+                    "https://i.postimg.cc/8FYY32By/1st-model-pic-for-Baggy-Ice-Blue-Wide-Pants.png",
+                    "https://i.postimg.cc/v1KKjJLq/2nd-model-pic-for-Baggy-Ice-Blue-Wide-Pants.png",
+                    "https://i.postimg.cc/d7ffXbm5/3rd-model-pic-for-Baggy-Ice-Blue-Wide-Pants.png"
+                ]
+            },
+            {
+                "id": 19,
+                "name": "Baggy Wave Panel Track Pants — Red",
+                "price": 900,
+                "rating": 0,
+                "reviews": 0,
+                "category": "pants",
+                "img": "https://i.postimg.cc/rKHs1MbF/Baggy-Wave-Panel-Track-Pants-Redimage.png",
+                "models": [
+                    "https://i.postimg.cc/qtFFYPXD/1st-model-pic-for-Baggy-Wave-Panel-Track-Pants-Redimage.png",
+                    "https://i.postimg.cc/wysrdw0Q/2nd-model-pic-for-Baggy-Wave-Panel-Track-Pants-Redimage.png",
+                    "https://i.postimg.cc/WDyyKB6y/3rd-model-pic-for-Baggy-Wave-Panel-Track-Pants-Redimage.png"
+                ]
+            },
+            {
+                "id": 20,
+                "name": "Baggy Wave Panel Track Pants — Black",
+                "price": 900,
+                "rating": 0,
+                "reviews": 0,
+                "category": "pants",
+                "img": "https://i.postimg.cc/GTK1TMG9/Baggy-Wave-Panel-Track-Pants-Black.png",
+                "models": [
+                    "https://i.postimg.cc/VrbhcKDF/1st-model-pic-for-Baggy-Wave-Panel-Track-Pants-Black.png",
+                    "https://i.postimg.cc/Pp87kS2S/2nd-model-pic-for-Baggy-Wave-Panel-Track-Pants-Black.png",
+                    "https://i.postimg.cc/2bBtf02F/3rd-model-pic-for-Baggy-Wave-Panel-Track-Pants-Black.png",
+                    "https://i.postimg.cc/R6nYzgXX/4th-model-pic-for-Baggy-Wave-Panel-Track-Pants-Black.png"
+                ]
+            }
         ];
 
         // Assign categories and badges dynamically
         const products = rawProducts.map(p => {
-            let category = p.name.includes("Basic H Core") ? "basic" : "graphic";
+            let category = p.category;
             let badge = "";
-            if (p.rating >= 4.9) badge = "bestseller";
-            else if (p.id % 3 === 0) badge = "new";
             return { ...p, category, badge };
         });
 
@@ -821,7 +1081,7 @@
                         <button class="quick-add" onclick="event.stopPropagation(); quickAdd(${p.id});">+ Quick Add</button>
                     </div>
                     <div class="product-info">
-                        <div class="star-rating">${getStars(p.rating)} <span>(${p.reviews})</span></div>
+                        <div class="model-thumbnails" aria-label="Model photos">${(p.models || []).map((src, index) => `<img src="${src}" alt="${p.name} model ${index + 1}" loading="lazy">`).join("")}</div>
                         <h3 class="product-title">${p.name}</h3>
                         <p class="product-price">E£${p.price}.00 EGP</p>
                     </div>
