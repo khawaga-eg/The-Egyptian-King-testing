@@ -1,4 +1,4 @@
-/* THE EGYPTIAN KING — playful seasonal campaign banner */
+/* KHAWAGA — playful seasonal campaign banner */
 #tek-event-banner{--event-accent:#d9ff38;--event-tint:#252b13;display:none;position:relative;isolation:isolate;width:min(calc(100% - 28px),1180px);box-sizing:border-box;margin:14px auto 12px;padding:22px 58px 22px 24px;overflow:hidden;border:1px solid color-mix(in srgb,var(--event-accent) 42%,#343434);border-radius:16px;color:#fff;text-align:left;background:radial-gradient(circle at 92% 8%,color-mix(in srgb,var(--event-accent) 24%,transparent),transparent 34%),linear-gradient(112deg,#101010 0%,#171717 58%,var(--event-tint) 100%);box-shadow:0 12px 30px rgba(0,0,0,.10)}
 #tek-event-banner.is-active{display:block;animation:tekEventIn .42s cubic-bezier(.2,.8,.2,1) both}
 .tek-event-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:22px;max-width:1050px;margin:0 auto}
