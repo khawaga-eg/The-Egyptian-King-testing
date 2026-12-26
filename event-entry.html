@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0a0a0c">
+<title>EVENT DRAW ENTRY — THE EGYPTIAN KING</title>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVG6CP5R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root{--ink:#0a0a0a;--muted:#707070;--line:#e8e6e1}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+header{height:76px;padding:0 clamp(20px,5vw,64px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:relative}\n.logo{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}\n.back{margin-left:auto}
+.logo{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;max-width:55vw}.logo img{display:block;width:auto;height:26px;max-width:100%;object-fit:contain}
+.back{font-size:12px;text-transform:uppercase;letter-spacing:1px;text-decoration:none;color:#555}
+main{width:min(100% - 36px,560px);margin:70px auto 90px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#777}
+h1{font:700 clamp(32px,7vw,48px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-1.8px;margin:14px 0}
+.intro{font-size:14px;line-height:1.8;color:#666;margin:0 0 34px}
+form{border-top:1px solid var(--line);padding-top:28px}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:0 0 9px}
+.field{margin-bottom:21px}
+input{width:100%;height:50px;border:1px solid #dedede;border-radius:2px;padding:0 14px;font:14px Manrope,Arial,sans-serif;outline:none}
+input:focus{border-color:#111}
+button{width:100%;height:52px;background:#0a0a0a;color:#fff;border:0;border-radius:2px;font:800 11px Manrope,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.note{font-size:11px;line-height:1.7;color:#777;margin:17px 0 0}
+.status{font-size:13px;line-height:1.7;margin-top:18px;min-height:24px}
+.status.error{color:#b42318}.status.success{color:#176b3a}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px 16px;color:#888;font-size:10px;letter-spacing:1px}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);transition:height .3s ease,padding .3s ease}
+.logo img{transition:height .3s ease}
+header.scrolled{height:62px;padding:0 clamp(20px,5vw,64px)}
+header.scrolled .logo img{height:22px}
+
+/* Site-wide consistent sticky header + shrinking logo */
+body>header{position:sticky;top:0;z-index:1000;transition:padding .28s ease,background-color .28s ease,backdrop-filter .28s ease}
+body>header img{height:26px;max-height:26px;width:auto;object-fit:contain;transition:height .28s ease,max-height .28s ease,opacity .28s ease}
+body>header.scrolled img{height:22px;max-height:22px}
+</style>
+<style id="tek-smooth-logo-override">
+body>header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;box-sizing:border-box!important;z-index:10000!important;visibility:hidden}
+body>header.tek-fixed-visible{visibility:visible!important}
+body>header img{transform:scale(1);transform-origin:center;transition:transform .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),max-height .35s cubic-bezier(.22,.61,.36,1)}
+body>header.scrolled img{transform:scale(.846)}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html" aria-label="The Egyptian King home"><img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King"></a><a class="back" href="index.html">← Back to site</a></header>
+<main>
+<div class="eyebrow">THE EGYPTIAN KING · SEASONAL EVENT</div>
+<h1>ENTER THE EVENT DRAW.</h1>
+<p class="intro">Submit your details and completed order number to request an entry. Entries are checked against order records before they can be accepted.</p>
+<form id="draw-form">
+<div class="field"><label for="entry-name">Full name</label><input id="entry-name" name="name" autocomplete="name" maxlength="80" required></div>
+<div class="field"><label for="entry-email">Email address</label><input id="entry-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+<div class="field"><label for="entry-order">Order number</label><input id="entry-order" name="order" maxlength="80" placeholder="Your completed order number" required></div>
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button id="entry-submit" type="submit">SUBMIT ENTRY REQUEST</button>
+<p class="note">Your details are sent to The Egyptian King for manual order verification. This form does not confirm an accepted entry or guarantee a prize. Only submit details for your own order. See the site's terms for applicable event rules.</p>
+<div class="status" id="entry-status" role="status" aria-live="polite"></div>
+</form>
+</main>
+<footer>© THE EGYPTIAN KING · <a href="event-winners.html" style="color:inherit">EVENT WINNER HISTORY</a></footer>
+<script>
+(function(){
+  const firebaseConfig={apiKey:"AIzaSyAOtDF71w3oXICE04c9CGtz_prRHBnMq6c",authDomain:"the-egyptian-king-68e45.firebaseapp.com",projectId:"the-egyptian-king-68e45",storageBucket:"the-egyptian-king-68e45.firebasestorage.app",messagingSenderId:"94881816710",appId:"1:94881816710:web:10fca569f1b43c583ab107",measurementId:"G-ZR0FBN0PRV"};
+  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+  const db=firebase.firestore();
+  const form=document.getElementById('draw-form'),button=document.getElementById('entry-submit'),status=document.getElementById('entry-status');
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    if(document.getElementById('website').value)return;
+    const name=document.getElementById('entry-name').value.trim();
+    const email=document.getElementById('entry-email').value.trim().toLowerCase();
+    const orderNumber=document.getElementById('entry-order').value.trim();
+    if(!name||!email||!orderNumber){status.textContent='Please complete all fields.';status.className='status error';return;}
+    button.disabled=true;button.textContent='SUBMITTING…';status.textContent='Saving your entry request…';status.className='status';
+    const eventId='christmas-'+new Date().getFullYear();
+    try{
+      const duplicate=await db.collection('eventEntries').where('eventId','==',eventId).where('orderNumber','==',orderNumber).limit(1).get();
+      if(!duplicate.empty){status.textContent='An entry request for this order has already been submitted.';status.className='status error';return;}
+      const doc=await db.collection('eventEntries').add({name,email,orderNumber,eventId,eventName:'Christmas Special',status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      if(typeof emailjs!=='undefined'){
+        emailjs.init({publicKey:'BoqwuUpiG0TN-KnN2'});
+        emailjs.send('service_hzjom7o','template_b31wo7r',{
+          to_email:'2el.malek.2el.masry@gmail.com',to_name:'The Egyptian King',
+          order_id:'DRAW ENTRY REQUEST — '+orderNumber,
+          payment_method:'ENTRY ID: '+doc.id+' — PENDING MANUAL VERIFICATION',
+          total_amount:'No prize awarded or confirmed',
+          items_list:'Event: Christmas Special\nName: '+name+'\nCustomer email: '+email+'\nOrder number: '+orderNumber+'\nEntry ID: '+doc.id+'\nStatus: PENDING MANUAL ORDER VERIFICATION.'
+        }).catch(error=>console.error('Owner notification email failed',error));
+      }
+      status.textContent='Your entry request has been recorded. It is pending order verification; this is not confirmation of an accepted entry.';
+      status.className='status success';form.reset();
+    }catch(error){
+      console.error('Event entry save failed:',error);
+      status.textContent='We could not record your request. Please try again later.';
+      status.className='status error';
+    }finally{button.disabled=false;button.textContent='SUBMIT ENTRY REQUEST';}
+  });
+})();
+</script>
+
+<script>(function(){const h=document.querySelector('body>header');if(!h)return;const sync=()=>h.classList.toggle('scrolled',window.scrollY>50);sync();window.addEventListener('scroll',sync,{passive:true});})();</script>
+
+<script>(function(){const header=document.querySelector('body>header');if(!header)return;const update=()=>header.classList.toggle('scrolled',window.scrollY>50);update();window.addEventListener('scroll',update,{passive:true});})();</script>
+<script>(function(){const h=document.querySelector("body>header");if(!h)return;const spacer=document.createElement("div");spacer.setAttribute("aria-hidden","true");spacer.style.height=h.getBoundingClientRect().height+"px";spacer.style.pointerEvents="none";h.parentNode.insertBefore(spacer,h);let start=spacer.getBoundingClientRect().top+window.scrollY;const update=()=>{const active=window.scrollY>=start;h.classList.toggle("tek-fixed-visible",active);h.classList.toggle("scrolled",active&&window.scrollY>start+50)};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",()=>{start=spacer.getBoundingClientRect().top+window.scrollY;spacer.style.height=h.getBoundingClientRect().height+"px";update()},{passive:true})})();</script>
+</body>
+</html>
