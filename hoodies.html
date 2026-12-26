@@ -387,7 +387,7 @@ body>header.scrolled img{transform:scale(.846)}
                                 ${p.badge === 'hot' ? '<span class="badge hot">Hot</span>' : ''}
                                 ${p.discountPercent ? `<span class="badge sale">-${p.discountPercent}% OFF</span>` : ''}
                             </div>
-                            <img src="${p.img}" alt="${p.name}" loading="lazy">
+                            <img src="${p.img}" alt="${p.name}" loading="eager" decoding="sync" fetchpriority="high">
                             <button class="quick-add" onclick="event.stopPropagation(); viewHoodie(${p.id});">QUICK VIEW</button>
                         </div>
                         <div class="product-info">
