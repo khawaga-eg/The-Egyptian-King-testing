@@ -1,4 +1,4 @@
-/* THE EGYPTIAN KING — US seasonal event calendar
+/* KHAWAGA — US seasonal event calendar
    Dates are evaluated in the visitor's local calendar. Ramadan/Eid follow the
    Islamic calendar when the browser supports Intl Islamic calendar formatting.
 */
@@ -29,7 +29,7 @@
   const laborDay=at(year,8,nthWeekday(year,8,1,1));
   const campaigns=[
     {id:'blackfriday',start:blackFridayStart,end:blackFridayEnd,priority:100,kicker:'THE BIGGEST EVENT OF THE YEAR',title:'BLACK FRIDAY',description:'The Black Friday week event is here. Explore selected offers.',cta:'SHOP THE EVENT',href:'shop.html'},
-    {id:'thanksgiving',start:at(year,10,thanksgiving.getDate()-1),end:at(year,10,thanksgiving.getDate()+3),priority:75,kicker:'A LITTLE THANK YOU',title:'THANKSGIVING',description:'Celebrate the season with The Egyptian King.',cta:'EXPLORE THE SHOP',href:'shop.html'},
+    {id:'thanksgiving',start:at(year,10,thanksgiving.getDate()-1),end:at(year,10,thanksgiving.getDate()+3),priority:75,kicker:'A LITTLE THANK YOU',title:'THANKSGIVING',description:'Celebrate the season with KHAWAGA.',cta:'EXPLORE THE SHOP',href:'shop.html'},
     {id:'christmas',start:at(year,11,1),end:at(year,11,26),priority:60,kicker:'THE HOLIDAY EDIT',title:'CHRISTMAS SPECIAL',description:'Find a standout gift and finish the year in style.',cta:'ENTER THE EVENT DRAW',href:'event-entry.html'},
     {id:'newyear',start:at(year,0,1),end:at(year,0,8),priority:55,kicker:'A NEW YEAR. A NEW STANDARD.',title:'NEW YEAR DROP',description:'Start the year with a fresh look.',cta:'DISCOVER THE DROP',href:'shop.html'},
     {id:'valentines',start:at(year,1,7),end:at(year,1,15),priority:50,kicker:'MADE TO STAND OUT',title:'VALENTINE’S EDIT',description:'A special edit for sharing your style.',cta:'EXPLORE THE EDIT',href:'shop.html'},
@@ -48,7 +48,7 @@
       const parts=fmt.formatToParts(date);
       const month=parts.find(p=>p.type==='month')?.value||'';
       const day=Number(parts.find(p=>p.type==='day')?.value||0);
-      if(month.toLowerCase().includes('ramadan'))return {id:'ramadan',priority:65,kicker:'A MONTH OF REFLECTION',title:'RAMADAN SPECIAL',description:'A thoughtful seasonal edit from The Egyptian King.',cta:'EXPLORE THE EDIT',href:'shop.html'};
+      if(month.toLowerCase().includes('ramadan'))return {id:'ramadan',priority:65,kicker:'A MONTH OF REFLECTION',title:'RAMADAN SPECIAL',description:'A thoughtful seasonal edit from KHAWAGA.',cta:'EXPLORE THE EDIT',href:'shop.html'};
       if(month.toLowerCase().includes('shawwal')&&day>=1&&day<=3)return {id:'eid',priority:70,kicker:'EID MUBARAK',title:'EID CELEBRATION',description:'Celebrate Eid with a fresh look.',cta:'SHOP THE EDIT',href:'shop.html'};
     }catch(e){}
     return null;
