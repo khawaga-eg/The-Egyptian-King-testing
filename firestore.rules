@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isStoreAdmin() {
+      return request.auth != null
+        && request.auth.token.email == '2el.malek.2el.masry@gmail.com';
+    }
+
+    match /eventEntries/{entryId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'name','email','orderNumber','eventId','eventName','status','createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.orderNumber is string
+        && request.resource.data.orderNumber.size() > 0
+        && request.resource.data.orderNumber.size() <= 80
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isStoreAdmin();
+    }
+
+    match /storeOrders/{orderId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'orderId','customerName','customerEmail','customerPhone','total',
+          'paymentMethod','items','status','submittedAt'
+        ])
+        && request.resource.data.orderId is string
+        && request.resource.data.customerEmail is string
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.submittedAt == request.time;
+      allow read, update, delete: if isStoreAdmin();
+    }
+
+    match /pushSubscriptions/{subscriptionId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'uid','customerEmail','orderId','token','createdAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.customerEmail is string
+        && request.resource.data.customerEmail.size() > 3
+        && request.resource.data.customerEmail.size() <= 160
+        && request.resource.data.orderId is string
+        && request.resource.data.orderId.size() > 0
+        && request.resource.data.orderId.size() <= 80
+        && request.resource.data.token is string
+        && request.resource.data.token.size() > 20
+        && request.resource.data.token.size() <= 4096
+        && request.resource.data.createdAt == request.time;
+      allow read: if false;
+      allow update, delete: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+    }
+
+
+    match /eventWinners/{winnerId} {
+      allow read, create, update, delete: if isStoreAdmin();
+    }
+
+    match /eventWinnerHistory/{historyId} {
+      allow read: if true;
+      allow create, update, delete: if isStoreAdmin();
+    }
+  }
+} 
