@@ -1,253 +1,474 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KHAWAGA — Shopping Bag</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>CART — THE EGYPTIAN KING</title>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVG6CP5R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/cart.html">
 
+<link rel="icon" type="image/png" href="https://i.postimg.cc/T2cfkDwB/c4ab82a2-8641-4cc5-ae5-f439e5238d43.png">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/T2cfkDwB/c4ab82a2-8641-4cc5-ae5-f439e5238d43.png">
+<meta name="theme-color" content="#0a0a0c">
     <style>
         :root {
-            --bg: #050508;
-            --card-bg: rgba(18, 18, 24, 0.75);
-            --border-glow: rgba(255, 255, 255, 0.15);
-            --text-main: #ffffff;
-            --text-muted: #a0a0b0;
-            --accent-primary: #ffffff;
-            --accent-glow: rgba(255, 255, 255, 0.4);
+            --bg:#ffffff; --bg-alt:#faf9f7; --text-main:#0a0a0a; --text-muted:#6b6b6b;
+            --accent:#bfa15f; --accent-dark:#9a7f3e; --border:#e8e6e1; --btn-bg:#0a0a0a;
+            --btn-text:#fff; --sale:#c8102e;
+        }
+/* ===== MOBILE ANTI-SIDE-SCROLL FIX ===== */
+html, body { max-width:100vw; overflow-x:hidden; overflow-wrap:break-word; }
+*, *::before, *::after { max-width:100%; }
+img, video, svg, iframe, table, canvas { max-width:100%; height:auto; }
+pre, code { white-space:pre-wrap; word-break:break-word; }
+.grid, .product-grid, .footer-grid, .checkout-layout, .shop-layout, [style*="grid"] { max-width:100%; }
+.section, header, footer, section, main, aside, nav { max-width:100%; box-sizing:border-box; }
+@media (max-width:768px) {
+  body { font-size:16px; -webkit-text-size-adjust:100%; }
+  input, select, textarea { font-size:16px; } /* stops iOS zoom on focus */
+}
+/* ===== END FIX ===== */
+
+        * { box-sizing:border-box; margin:0; padding:0; font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; }
+        html { scroll-behavior:smooth; -webkit-text-size-adjust: 100%; }
+        body { background:var(--bg); color:var(--text-main); overflow-x:hidden; width:100%; }
+        a { text-decoration: none; color: inherit; }
+        .toast-container { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); z-index:10000; display:flex; flex-direction:column; gap:1rem; align-items:center; pointer-events:none; max-width:90%; }
+        .toast-message { background:#0a0a0a; color:#fff; padding:1rem 2.5rem; border-radius:2px; font-weight:600; font-size:0.85rem; letter-spacing:0.5px; box-shadow:0 20px 40px rgba(0,0,0,0.25); opacity:0; transform:translateY(20px); transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1); text-align:center; word-wrap:break-word; border-left:3px solid var(--accent); }
+        .toast-message.show { opacity:1; transform:translateY(0); }
+        header { background:rgba(255,255,255,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.1rem clamp(1.2rem,5vw,3.5rem); position:sticky; top:0; z-index:100; display:flex; justify-content:space-between; align-items:center; transition:padding 0.3s ease; }
+        header.scrolled { padding:0.85rem clamp(1.2rem,5vw,3.5rem); }
+        .nav-left { flex: 1; }
+        .brand-logo { flex: 0 0 auto; text-decoration: none; display: flex; justify-content: center; align-items: center; }
+        .logo-img { height: 26px; width: auto; object-fit: contain; transition: height 0.3s ease, opacity 0.3s ease; }
+        header.scrolled .logo-img { height: 22px; }
+        .nav-actions { flex: 1; display:flex; gap:1.5rem; align-items:center; position:relative; justify-content: flex-end; }
+        .icon-btn { background:none; border:none; cursor:pointer; font-size:1.15rem; color:#0a0a0a; position:relative; text-decoration:none; display:flex; align-items:center; transition:opacity 0.3s, transform 0.3s; }
+        .icon-btn:hover { opacity:0.65; transform:translateY(-1px); }
+        .icon-btn svg { width:22px; height:22px; stroke:#0a0a0a; stroke-width:1.5; fill:none; }
+        .cart-count { position:absolute; top:-6px; right:-10px; background:var(--accent); color:#fff; font-size:0.6rem; font-weight:800; min-width:18px; height:18px; padding:0 4px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; }
+        .dropdown-wrapper { position:relative; }
+        .menu-toggle-btn { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-main); display:flex; align-items:center; padding:0.25rem; transition:transform 0.3s; }
+        .menu-toggle-btn:hover { transform:rotate(90deg); }
+        .dropdown-menu { position:absolute; top:calc(100% + 18px); right:0; width:340px; background:#0a0a0a; color:#fff; border-radius:4px; padding:1.75rem; display:none; flex-direction:column; gap:1.5rem; box-shadow:0 25px 60px rgba(0,0,0,0.4); border:1px solid #222; z-index:1000; text-align:left; opacity:0; transform:translateY(-10px); transition:opacity 0.3s, transform 0.3s; }
+        .dropdown-menu.active { display:flex; opacity:1; transform:translateY(0); }
+        .dropdown-section { border-bottom:1px solid #1c1c1c; padding-bottom:1.25rem; }
+        .dropdown-section:last-child { border-bottom:none; padding-bottom:0; }
+        .dropdown-title { font-family:'Inter',sans-serif; font-size:0.7rem; font-weight:800; color:var(--accent); letter-spacing:3px; text-transform:uppercase; margin-bottom:1rem; }
+        .dropdown-links { list-style:none; display:flex; flex-direction:column; gap:0.7rem; }
+        .dropdown-links a { color:#fff; text-decoration:none; font-size:0.82rem; font-weight:500; text-transform:uppercase; letter-spacing:1.2px; transition:color 0.3s, padding-left 0.3s; display:inline-block; }
+        .dropdown-links a:hover { color:var(--accent); padding-left:6px; }
+        .dropdown-text { font-size:0.78rem; color:#888; line-height:1.6; margin-bottom:0.85rem; }
+
+        .cart-layout { display: grid; grid-template-columns: 1fr 380px; gap: 4rem; max-width: 1400px; margin: 0 auto; padding: 4rem clamp(1.2rem, 5vw, 3.5rem); }
+        .cart-main h1 { font-family: 'Inter', sans-serif; font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 900; letter-spacing: 1px; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+        .cart-item { display: flex; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid var(--border); }
+        .cart-item:first-child { padding-top: 0; }
+        .cart-img { width: 110px; height: 130px; border-radius: 4px; object-fit: cover; background: var(--bg-alt); }
+        .cart-info { flex: 1; display: flex; flex-direction: column; }
+        .cart-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.3px; transition: color 0.3s; }
+        .cart-info h3:hover { color: var(--accent); }
+        .cart-price { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-bottom: 1.5rem; }
+        .cart-actions { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .qty-controls { display: inline-flex; align-items: center; gap: 1.5rem; border: 1px solid var(--border); border-radius: 2px; padding: 0.4rem 1rem; }
+        .qty-btn { background: none; border: none; font-size: 1.1rem; font-weight: 700; cursor: pointer; color: #0a0a0a; transition: transform 0.2s; }
+        .qty-btn:hover { color: var(--accent); transform: scale(1.2); }
+        .qty-val { font-weight: 700; font-size: 0.9rem; min-width: 15px; text-align: center; }
+        .btn-remove { background: none; border: none; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s; }
+        .btn-remove:hover { color: var(--sale); }
+
+        .cart-summary { background: var(--bg-alt); padding: 2.5rem; border-radius: 4px; border: 1px solid var(--border); height: fit-content; position: sticky; top: 100px; }
+        .summary-title { font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted); }
+        .summary-row.total { font-size: 1.3rem; font-weight: 800; color: var(--text-main); border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem; }
+        .btn-checkout { width: 100%; background: var(--btn-bg); color: #fff; padding: 1.1rem; border: 1px solid var(--btn-bg); border-radius: 2px; font-weight: 700; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; margin-top: 2rem; transition: all 0.35s ease; }
+        .btn-checkout:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+        .summary-note { font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 1.5rem; letter-spacing: 0.5px; }
+        
+        /* NEW: Promo info note in cart */
+        .promo-info-note { 
+            background: #fff; border: 1px dashed var(--accent); padding: 0.75rem; 
+            text-align: center; font-size: 0.75rem; color: var(--accent); 
+            border-radius: 2px; margin-bottom: 1.5rem; font-weight: 600; letter-spacing: 0.5px; 
         }
 
-        body[data-theme="neon"] {
-            --bg: #090014;
-            --card-bg: rgba(24, 9, 43, 0.8);
-            --border-glow: rgba(236, 72, 153, 0.4);
-            --accent-primary: #ec4899;
-            --accent-glow: rgba(236, 72, 153, 0.6);
+        .empty-state { text-align: center; padding: 6rem 1rem; background: var(--bg-alt); border-radius: 4px; border: 1px solid var(--border); }
+        .empty-state h2 { font-family: 'Inter', sans-serif; font-size: 1.8rem; margin-bottom: 1rem; font-weight: 900; }
+        .empty-state p { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem; letter-spacing: 1px; }
+        .empty-state a { display: inline-block; background: var(--btn-bg); color: #fff; padding: 1.1rem 2.8rem; text-decoration: none; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; border-radius: 2px; transition: all 0.3s ease; }
+        .empty-state a:hover { background: var(--accent); transform: translateY(-2px); }
+
+        footer { background: #0a0a0a; color: #fff; padding: 5rem 2rem 2rem; margin-top: 4rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1300px; margin: 0 auto 3.5rem; }
+        .footer-grid h5 { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; letter-spacing: 2px; color: #fff; }
+        .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+        .footer-grid a { color: #888; text-decoration: none; font-size: 0.85rem; transition: color 0.3s, padding-left 0.3s; }
+        .footer-grid a:hover { color: var(--accent); padding-left: 5px; }
+        .footer-brand p { color: #888; font-size: 0.88rem; line-height: 1.7; margin-top: 1rem; max-width: 340px; }
+        .footer-socials { display: flex; gap: 0.85rem; margin-top: 1.5rem; }
+        .footer-socials a { width: 38px; height: 38px; border: 1px solid #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; font-size: 0.85rem; transition: all 0.3s; }
+        .footer-socials a:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+        .footer-bottom { border-top: 1px solid #1c1c1c; padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1300px; margin: 0 auto; }
+        .footer-bottom .copyright { color: #666; font-size: 0.78rem; letter-spacing: 0.5px; }
+        .payment-icons { display: flex; gap: 8px; align-items: center; }
+        .payment-icon { background: #fff; color: #0a0a0a; padding: 4px 8px; border-radius: 3px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.5px; }
+
+        .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 48px; height: 48px; background: #0a0a0a; color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 90; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--accent); transform: translateY(-3px); }
+
+        @media (max-width: 1024px) {
+            .cart-layout { grid-template-columns: 1fr; gap: 3rem; }
+            .cart-summary { position: static; max-width: 500px; margin: 0 auto; width: 100%; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+            .footer-brand { grid-column: 1 / -1; text-align: center; }
+            .footer-brand p { max-width: 500px; margin: 1rem auto 0; }
+            .footer-socials { justify-content: center; }
         }
-
-        body[data-theme="ai"] {
-            --bg: #030712;
-            --card-bg: rgba(15, 23, 42, 0.8);
-            --border-glow: rgba(56, 189, 248, 0.35);
-            --accent-primary: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.5);
-        }
-
-        body[data-theme="royalty"] {
-            --bg: #0a0802;
-            --card-bg: rgba(28, 23, 13, 0.85);
-            --border-glow: rgba(234, 179, 8, 0.35);
-            --accent-primary: #eab308;
-            --accent-glow: rgba(234, 179, 8, 0.5);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; width: 100%; }
-
-        header {
-            background: rgba(5, 5, 8, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-glow);
-            padding: 1.25rem clamp(1rem, 5vw, 4rem);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .brand-logo { font-family: 'Cinzel', serif; font-size: clamp(1rem, 4vw, 1.4rem); font-weight: 900; letter-spacing: 3px; color: #fff; text-decoration: none; text-transform: uppercase; }
-        nav ul { display: flex; list-style: none; gap: clamp(1rem, 3vw, 2.5rem); flex-wrap: wrap; }
-        nav a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
-        nav a:hover, nav a.active { color: #fff; }
-
-        .container { max-width: 1000px; margin: 4rem auto 6rem; padding: 0 clamp(1rem, 5vw, 2rem); width: 100%; }
-        .page-title { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 2rem; border-bottom: 1px solid var(--border-glow); padding-bottom: 1rem; }
-
-        .cart-list { display: flex; flex-direction: column; gap: 1.5rem; }
-
-        .cart-item {
-            background: var(--card-bg);
-            border: 1px solid var(--border-glow);
-            border-radius: 20px;
-            padding: 1.5rem clamp(1rem, 3vw, 2rem);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-            backdrop-filter: blur(10px);
-            position: relative;
-        }
-
-        .cart-item-left { display: flex; align-items: center; gap: 1.5rem; min-width: 0; }
-        .cart-img { width: 90px; height: 110px; border-radius: 12px; object-fit: cover; background: #111; flex-shrink: 0; }
-        .cart-info { min-width: 0; }
-        .cart-info h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.3rem; word-wrap: break-word; }
-        .cart-info p { color: var(--accent-primary); font-weight: 700; font-size: 1.1rem; }
-
-        .cart-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
-        .qty-controls { display: flex; align-items: center; gap: 0.8rem; background: rgba(255,255,255,0.05); padding: 0.4rem 0.8rem; border-radius: 30px; border: 1px solid var(--border-glow); }
-        .qty-btn { background: none; border: none; color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer; padding: 0 4px; }
-
-        .btn-remove {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-glow);
-            color: #ef4444;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .btn-remove:hover {
-            background: #ef4444;
-            color: #fff;
-            border-color: #ef4444;
-        }
-
-        .btn-buy-now {
-            background: var(--accent-primary);
-            color: #000;
-            padding: 0.75rem 1.8rem;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.8rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 0 15px var(--accent-glow);
-            transition: transform 0.2s ease;
-            display: inline-block;
-        }
-        .btn-buy-now:hover { transform: scale(1.05); }
-
-        .empty-state { text-align: center; padding: 5rem 1rem; color: var(--text-muted); }
-        .empty-state h2 { font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 1rem; color: #fff; }
-
-        footer { background: rgba(5, 5, 8, 0.95); border-top: 1px solid var(--border-glow); padding: 4rem 2rem 2rem; text-align: center; margin-top: auto; }
-        .copyright { color: #555; font-size: 0.8rem; margin-top: 1.5rem; }
-
         @media (max-width: 768px) {
-            .cart-item { flex-direction: column; text-align: center; align-items: center; }
-            .cart-item-left { flex-direction: column; }
-            .cart-actions { flex-direction: column; width: 100%; justify-content: center; }
-            .btn-buy-now { width: 100%; text-align: center; }
+            .footer-bottom { justify-content: center; text-align: center; flex-direction: column; gap: 1.5rem; }
         }
-    </style>
+        @media (max-width: 600px) {
+            .cart-layout { padding: 3rem 1.25rem; }
+            .cart-item { gap: 1rem; }
+            .cart-img { width: 90px; height: 110px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+            .footer-grid ul { align-items: center; }
+            .dropdown-menu { width: calc(100vw - 2rem); right: -0.5rem; }
+        }
+    
+/* === FONT OVERRIDE: Manrope + Space Grotesk === */
+:root {
+  --font-body: 'Manrope', Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Manrope', Arial, sans-serif;
+}
+*, *::before, *::after { font-family:var(--font-body) !important; }
+h1, h2, h3, h4, h5, h6,
+.hero-title, .section-header h2, .manifesto h2,
+.newsletter h2, .editorial-title, .editorial-copy h2,
+.product-title, .dropdown-title, .shop-hero h1,
+.page-header h1, .login-card h1, .account-header h1,
+.terms-content h2, .summary-title, .section-title,
+.cart-main h1, .checkout-main h2, .card h2,
+.timeline-step h4, .editorial-year span,
+.footer-grid h5, .order-header-info h3 {
+  font-family:var(--font-display) !important;
+  letter-spacing:-.035em;
+}
+p, li, a, button, input, textarea, select, label {
+  font-family:var(--font-body) !important;
+}
+/* === END FONT OVERRIDE === */
+</style>
+<style id="tek-footer-styles">
+.tek-footer{background:#08080b;color:#f4f3f7;padding:54px clamp(16px,4vw,54px) 22px;margin-top:0;font-family:inherit}
+.tek-footer-shell{position:relative;isolation:isolate;overflow:hidden;max-width:1440px;margin:0 auto;border:1px solid #292632;border-radius:18px;padding:clamp(28px,4vw,58px) clamp(22px,4vw,54px) 22px;background:#0c0b11}
+.tek-footer-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr 1.15fr 1.35fr;gap:clamp(22px,3vw,48px);padding-bottom:48px}
+.tek-footer-brand h3{font-size:17px;letter-spacing:2.1px;font-weight:800;margin:0 0 17px;color:#f7f5fa}
+.tek-footer-brand p,.tek-footer-contact p{color:#9995a3;font-size:13px;line-height:1.85;margin:0;max-width:330px}
+.tek-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.tek-footer-column h4{font-size:11px;letter-spacing:2px;font-weight:800;color:#a98bff;margin:2px 0 7px}
+.tek-footer-column>a{font-size:13px;line-height:1.5;color:#aaa6b2;text-decoration:none;transition:color .2s}
+.tek-footer-column>a:hover{color:#fff}
+.tek-footer-socials{display:flex;gap:10px;margin-top:23px}
+.tek-footer-socials a{height:34px;min-width:34px;padding:0 9px;border:1px solid #393542;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#d9d5e0;text-decoration:none;font-size:10px;font-weight:700}
+.tek-footer-socials a:hover{background:#a98bff;border-color:#a98bff;color:#100d17}
+.tek-footer-news-label{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#d8d1e7;margin-top:8px}
+.tek-footer-contact p{font-size:12px;margin-top:-7px}
+.tek-newsletter-form{display:flex;width:100%;max-width:340px;gap:7px;margin-top:3px}
+.tek-newsletter-form input{min-width:0;flex:1;width:100%;height:42px;border:1px solid #383341;border-radius:5px;background:#121018;color:#fff;padding:0 12px;font-size:12px;outline:none}
+.tek-newsletter-form input:focus{border-color:#a98bff}
+.tek-newsletter-form button{height:42px;padding:0 15px;border:0;border-radius:5px;background:#a98bff;color:#110d19;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.tek-newsletter-form button:disabled{opacity:.6;cursor:wait}
+.tek-newsletter-status{display:block;min-height:16px;color:#b9a5ff;font-size:11px;margin-top:7px}
+.tek-footer-watermark{position:relative;z-index:1;pointer-events:none;white-space:nowrap;text-align:center;font-size:clamp(34px,9.7vw,142px);line-height:.9;font-weight:900;letter-spacing:-.075em;color:rgba(255,255,255,.035);margin:-7px 0 27px;overflow:hidden}
+.tek-footer-bottom{position:relative;z-index:2;border-top:1px solid #292632;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#77727f;font-size:10px;letter-spacing:1px}
+.tek-payment-icons{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.tek-payment-icons span{border:1px solid #3a3542;border-radius:3px;padding:5px 7px;color:#c3becb;font-size:9px;font-weight:800;letter-spacing:.4px}
+.tek-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.tek-footer-grid{grid-template-columns:1fr 1fr}.tek-footer-brand{grid-column:1/-1}}
+@media(max-width:560px){.tek-footer{padding:30px 12px 14px}.tek-footer-shell{padding:25px 18px 18px;border-radius:13px}.tek-footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px;padding-bottom:30px}.tek-footer-brand{grid-column:1/-1}.tek-footer-contact{grid-column:1/-1}.tek-footer-watermark{font-size:12vw;margin:0 0 22px}.tek-footer-bottom{justify-content:center;text-align:center;flex-direction:column;font-size:9px}.tek-newsletter-form{max-width:none}}
+</style>
+<style id="tek-smooth-logo-override">
+body>header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;box-sizing:border-box!important;z-index:10000!important;visibility:hidden}
+body>header.tek-fixed-visible{visibility:visible!important}
+body>header img{transform:scale(1);transform-origin:center;transition:transform .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),max-height .35s cubic-bezier(.22,.61,.36,1)}
+body>header.scrolled img{transform:scale(.846)}
+</style>
 </head>
 <body>
-    <header>
-        <a href="index.html" class="brand-logo">KHAWAGA</a>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="shop.html">Shop Collection</a></li>
-                <li><a href="terms.html">Terms & Policies</a></li>
-            </ul>
-        </nav>
+    <div class="toast-container"></div>
+    <header id="main-header">
+        <div class="nav-left"></div>
+        <a href="index.html" class="brand-logo"><img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King" class="logo-img"></a>
+        <div class="nav-actions">
+            <a href="cart.html" class="icon-btn" aria-label="Cart">
+                <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="cart-count" id="nav-cart-count">0</span>
+            </a>
+            <div class="dropdown-wrapper">
+                <button class="menu-toggle-btn" onclick="toggleDropdown()">☰</button>
+                <div class="dropdown-menu" id="dropdown-menu">
+                    <div class="dropdown-section"><div class="dropdown-title">Navigation</div><ul class="dropdown-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li><li><a href="track.html">Track Order</a></li></ul></div>
+                    <div class="dropdown-section"><div class="dropdown-title">Support</div><ul class="dropdown-links"><li><a href="shop.html">Shipping Info</a></li><li><a href="shop.html">Returns & Exchanges</a></li><li><a href="shop.html">FAQ</a></li><li><a href="shop.html">Size Guide</a></li></ul></div>
+                    <div class="dropdown-section"><div class="dropdown-title">The Egyptian King</div><p class="dropdown-text">Redefining luxury streetwear through historical grandeur and high-grade textile engineering.</p><ul class="dropdown-links"><li><a href="https://www.instagram.com/the_egyptian_king_official">Instagram</a></li><li><a href="https://www.facebook.com/the.egyptian.king.official">Facebook</a></li><li><a href="https://x.com/the_egyptian___?s=11">Twitter</a></li></ul></div>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main class="container">
-        <h1 class="page-title">Your Shopping Bag</h1>
-        <div id="cart-container" class="cart-list">
-            <!-- ITEMS LOADED VIA JS -->
+    <div class="cart-layout">
+        <div class="cart-main">
+            <h1>Your Shopping Bag</h1>
+            <div id="cart-container"></div>
         </div>
-    </main>
+        <div class="cart-sidebar">
+            <div class="cart-summary" id="summary-box" style="display:none;">
+                <h3 class="summary-title">Order Summary</h3>
+                
+                <!-- NEW PROMO NOTE -->
+                <div class="promo-info-note">You can use codes in checkout to get discounts</div>
+                
+                <div class="summary-row"><span>Subtotal</span><span id="subtotal-val">E£0.00</span></div>
+                <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+                <div class="summary-row total"><span>Total</span><span id="total-val">E£0.00</span></div>
+                <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+                <p class="summary-note">Secure checkout powered by Shopify</p>
+            </div>
+        </div>
+    </div>
 
-    <footer>
-        <div class="brand-logo">KHAWAGA</div>
-        <div class="copyright">&copy; 2026 KHAWAGA. All rights reserved.</div>
-    </footer>
+    <footer class="tek-footer" id="site-footer">
+  <div class="tek-footer-shell">
+    <div class="tek-footer-grid">
+      <div class="tek-footer-brand">
+        <img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King official logo" style="display:block;width:min(100%,230px);height:auto;max-height:42px;object-fit:contain;object-position:left center;margin:0 0 17px;filter:brightness(0) invert(1);">
+        <p>Redefining luxury streetwear through historical grandeur and high-grade textile engineering. Designed in Cairo, worn worldwide.</p>
+        <div class="tek-footer-socials">
+          <a href="https://www.instagram.com/the_egyptian_king_official" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+          <a href="https://www.facebook.com/the.egyptian.king.official" aria-label="Facebook" target="_blank" rel="noopener">FB</a>
+          <a href="https://x.com/the_egyptian___?s=11" aria-label="X" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+      <div class="tek-footer-column">
+        <h4>MARKETPLACE</h4>
+        <a href="shop.html">All Products</a>
+        <a href="hoodies.html">Hoodies</a>
+        <a href="pants.html">Pants</a>
+        <a href="shop.html">New Arrivals</a>
+        <a href="shop.html">Best Sellers</a>
+      </div>
+      <div class="tek-footer-column">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+        <a href="index.html">Founders &amp; Leadership — OMAR GLELAH</a>
+        <a href="index.html">Our Story</a>
+        <a href="#site-footer">Contact</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div class="tek-footer-column tek-footer-contact">
+        <h4>CONTACT</h4>
+        <a href="mailto:2el.malek.2el.masry@gmail.com">2el.malek.2el.masry@gmail.com</a>
+        <span class="tek-footer-news-label">JOIN THE KINGDOM</span>
+        <p>Get updates on new drops and exclusive releases.</p>
+        <form class="tek-newsletter-form">
+          <label class="tek-sr-only" for="tek-news-footer">Your email address</label>
+          <input id="tek-news-footer" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe to newsletter">JOIN</button>
+        </form>
+        <span class="tek-newsletter-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tek-footer-watermark" aria-hidden="true">THE EGYPTIAN KING</div>
+    <div class="tek-footer-bottom">
+      <span>© 2026 THE EGYPTIAN KING. ALL RIGHTS RESERVED.</span>
+      <div class="tek-payment-icons"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span><span>APPLE PAY</span></div>
+    </div>
+  </div>
+</footer>
+
+    <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top">↑</button>
 
     <script>
+        function toggleDropdown() { document.getElementById('dropdown-menu').classList.toggle('active'); }
+        window.addEventListener('click', function(e) { const wrapper = document.querySelector('.dropdown-wrapper'); if (wrapper && !wrapper.contains(e.target)) { document.getElementById('dropdown-menu').classList.remove('active'); } });
+        function showToast(message) { let container = document.querySelector('.toast-container'); const toast = document.createElement('div'); toast.className = 'toast-message'; toast.innerText = message; container.appendChild(toast); void toast.offsetWidth; toast.classList.add('show'); setTimeout(() => { toast.classList.remove('show'); setTimeout(() => { toast.remove(); }, 400); }, 3000); }
+        window.showToast = showToast;
+
         function renderCart() {
             const cart = JSON.parse(localStorage.getItem('kingCart')) || [];
             const container = document.getElementById('cart-container');
-
+            const summaryBox = document.getElementById('summary-box');
             if (!cart || cart.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <h2>YOUR BAG IS EMPTY</h2>
-                        <p style="margin-bottom: 2rem;">Explore our collection to add exclusive apparel.</p>
-                        <a href="shop.html" class="btn-buy-now" style="display: inline-block;">GO TO SHOP</a>
-                    </div>
-                `;
+                container.innerHTML = `<div class="empty-state"><h2>Your Bag is Empty</h2><p>Explore our collection and add some pieces to your collection.</p><a href="shop.html">Continue Shopping</a></div>`;
+                summaryBox.style.display = 'none';
                 return;
             }
-
+            summaryBox.style.display = 'block';
+            let subtotal = 0;
             container.innerHTML = cart.map((item, index) => {
                 const itemPrice = Number(item.price) || 0;
                 const itemQty = Number(item.qty) || 1;
-                const totalPrice = (itemPrice * itemQty).toFixed(2);
-                const itemImg = item.img ? `<img src="${item.img}" alt="${item.name}" class="cart-img">` : `<div class="cart-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;">𓀀</div>`;
-
+                subtotal += itemPrice * itemQty;
                 return `
                     <div class="cart-item">
-                        <div class="cart-item-left">
-                            ${itemImg}
-                            <div class="cart-info">
-                                <h3>${item.name || 'Custom Garment'}</h3>
-                                <p>E£${totalPrice}</p>
+                        <img src="${item.img || item.images[0]}" alt="${item.name}" class="cart-img">
+                        <div class="cart-info">
+                            <h3>${item.name}</h3>
+                            <p class="cart-price">E£${itemPrice.toFixed(2)} EGP ${item.size ? `(Size: ${item.size})` : ''}</p>
+                            <div class="cart-actions">
+                                <div class="qty-controls">
+                                    <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                                    <span class="qty-val">${itemQty}</span>
+                                    <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                                </div>
+                                <button class="btn-remove" onclick="removeItem(${index})">Remove</button>
                             </div>
-                        </div>
-                        
-                        <div class="cart-actions">
-                            <div class="qty-controls">
-                                <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
-                                <span>${itemQty}</span>
-                                <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
-                            </div>
-                            <button class="btn-remove" onclick="removeItem(${index})" title="Remove Item">✕</button>
-                            <button class="btn-buy-now" onclick="proceedToCheckout(${item.id})">BUY NOW</button>
                         </div>
                     </div>
                 `;
             }).join('');
+            document.getElementById('subtotal-val').innerText = `E£${subtotal.toFixed(2)} EGP`;
+            document.getElementById('total-val').innerText = `E£${subtotal.toFixed(2)} EGP`;
         }
 
         function changeQty(index, delta) {
             let cart = JSON.parse(localStorage.getItem('kingCart')) || [];
             if (!cart[index]) return;
-
             cart[index].qty = (cart[index].qty || 1) + delta;
-
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-
+            if (cart[index].qty <= 0) { cart.splice(index, 1); showToast('Item removed from bag.'); }
             localStorage.setItem('kingCart', JSON.stringify(cart));
-            renderCart();
+            renderCart(); updateCartCount();
+            if (typeof saveCartToBackend === 'function') saveCartToBackend();
         }
 
         function removeItem(index) {
             let cart = JSON.parse(localStorage.getItem('kingCart')) || [];
             cart.splice(index, 1);
             localStorage.setItem('kingCart', JSON.stringify(cart));
-            renderCart();
+            renderCart(); updateCartCount();
+            showToast('Item removed from bag.');
+            if (typeof saveCartToBackend === 'function') saveCartToBackend();
         }
 
-        function proceedToCheckout(productId) {
-            window.location.href = `checkout.html?buyId=${productId}`;
+        function checkout() {
+            const cart = JSON.parse(localStorage.getItem('kingCart')) || [];
+            let totalValue = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            if (typeof fbq !== 'undefined') fbq('track', 'InitiateCheckout', { value: totalValue, currency: 'USD' });
+            if (typeof gtag !== 'undefined') gtag('event', 'begin_checkout', { value: totalValue, currency: 'USD' });
+            showToast('Redirecting to secure checkout...');
+            setTimeout(() => { window.location.href = 'checkout.html'; }, 1000);
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderCart();
-            const savedTheme = localStorage.getItem('selectedTheme') || 'neon';
-            if (savedTheme !== 'basic') {
-                document.body.setAttribute('data-theme', savedTheme);
-            }
-        });
+        function updateCartCount() { const cart = JSON.parse(localStorage.getItem('kingCart')) || []; document.getElementById('nav-cart-count').innerText = cart.reduce((sum, item) => sum + (item.qty || 1), 0); }
+        window.addEventListener('scroll', () => { const header = document.getElementById('main-header'); const backTop = document.getElementById('back-to-top'); if (window.scrollY > 50) header.classList.add('scrolled'); else header.classList.remove('scrolled'); if (window.scrollY > 600) backTop.classList.add('visible'); else backTop.classList.remove('visible'); });
+        window.addEventListener('DOMContentLoaded', () => { renderCart(); updateCartCount(); });
     </script>
+
+    <!-- Receipt Modal -->
+    <div id="receipt-modal-overlay" class="receipt-overlay">
+        <div class="receipt-modal-card">
+            <div id="receipt-loader" class="receipt-loader-box"><div class="spinner"></div><h3>LOADING YOUR RECEIPT...</h3><p>Generating your official order confirmation image.</p></div>
+            <div id="receipt-content-box" class="receipt-content-box" style="display: none;">
+                <div class="receipt-preview-wrapper"><img id="generated-receipt-img" src="" alt="Order Receipt"></div>
+                <div class="receipt-actions">
+                    <button id="btn-save-receipt" class="btn-receipt primary">Save Receipt</button>
+                    <button id="btn-copy-receipt" class="btn-receipt secondary">Copy Receipt</button>
+                    <button onclick="closeReceiptModal()" class="btn-receipt close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="receipt-capture-node" class="receipt-node">
+        <div class="watermark-bg">THE EGYPTIAN KING</div>
+        <div class="node-header"><h2>THE EGYPTIAN KING</h2><p class="node-tagline">OFFICIAL ORDER RECEIPT</p></div>
+        <hr class="node-divider">
+        <div class="node-meta"><div><strong>Order ID:</strong> <span id="node-order-id">#EK-00000</span></div><div><strong>Date:</strong> <span id="node-order-date">---</span></div><div><strong>Payment:</strong> <span id="node-payment-method">---</span></div></div>
+        <div class="node-customer"><p><strong>Customer:</strong> <span id="node-customer-name">---</span></p><p><strong>Phone:</strong> <span id="node-customer-phone">---</span></p><p><strong>Shipping:</strong> <span id="node-customer-address">---</span></p></div>
+        <hr class="node-divider">
+        <div id="node-items-list" class="node-items"></div>
+        <hr class="node-divider">
+        <div class="node-total"><span>TOTAL PAID:</span><span id="node-total-price">E£0.00</span></div>
+        <div class="node-footer"><p>Thank you for shopping with THE EGYPTIAN KING.</p><p>Keep this receipt image for delivery verification.</p></div>
+    </div>
+    <style>
+    .receipt-overlay { position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); display:none; justify-content:center; align-items:center; z-index:99999; }
+    .receipt-overlay.active { display:flex; }
+    .receipt-modal-card { background:#fff; width:100%; max-width:480px; border-radius:12px; padding:2rem; box-shadow:0 20px 50px rgba(0,0,0,0.5); text-align:center; max-height:90vh; overflow-y:auto; }
+    .receipt-loader-box { display:flex; flex-direction:column; align-items:center; gap:1rem; padding:2rem 0; }
+    .spinner { width:48px; height:48px; border:4px solid #e5e5e5; border-top:4px solid #0a0a0a; border-radius:50%; animation:spin 0.9s linear infinite; }
+    @keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+    .receipt-preview-wrapper img { width:100%; border-radius:8px; border:1px solid #e5e5e5; box-shadow:0 4px 15px rgba(0,0,0,0.1); margin-bottom:1.5rem; }
+    .receipt-actions { display:flex; flex-direction:column; gap:0.75rem; }
+    .btn-receipt { width:100%; padding:0.9rem; border-radius:6px; font-weight:800; font-size:0.85rem; text-transform:uppercase; cursor:pointer; border:none; transition:0.2s; }
+    .btn-receipt.primary { background:#0a0a0a; color:#fff; }
+    .btn-receipt.secondary { background:#f0f0f0; color:#0a0a0a; border:1px solid #ccc; }
+    .btn-receipt.close { background:transparent; color:#666; text-decoration:underline; }
+    .receipt-node { position:absolute; left:-9999px; top:-9999px; width:420px; background:#fff; color:#0a0a0a; padding:2.5rem; font-family:'Inter',sans-serif; border:2px solid #0a0a0a; box-sizing:border-box; overflow:hidden; }
+    .watermark-bg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-30deg); font-size:3.2rem; font-weight:900; color:rgba(0,0,0,0.04); white-space:nowrap; pointer-events:none; font-family:'Inter',sans-serif; letter-spacing:4px; }
+    .node-header h2 { font-family:'Inter',sans-serif; font-size:1.5rem; font-weight:900; letter-spacing:2px; }
+    .node-tagline { font-size:0.75rem; letter-spacing:1.5px; color:#666; font-weight:700; margin-top:4px; }
+    .node-divider { border:0; border-top:1px dashed #ccc; margin:1rem 0; }
+    .node-meta, .node-customer { font-size:0.85rem; text-align:left; line-height:1.6; }
+    .node-items { text-align:left; font-size:0.85rem; }
+    .node-item-row { display:flex; justify-content:space-between; margin-bottom:0.4rem; font-weight:600; }
+    .node-total { display:flex; justify-content:space-between; font-size:1.2rem; font-weight:900; margin-top:0.5rem; }
+    .node-footer { margin-top:1.5rem; font-size:0.75rem; color:#777; text-align:center; line-height:1.4; }
+    
+/* Site-wide consistent sticky header + shrinking logo */
+body>header{position:sticky;top:0;z-index:1000;transition:padding .28s ease,background-color .28s ease,backdrop-filter .28s ease}
+body>header img{height:26px;max-height:26px;width:auto;object-fit:contain;transition:height .28s ease,max-height .28s ease,opacity .28s ease}
+body>header.scrolled img{height:22px;max-height:22px}
+</style>
+    <script>
+        function checkAndRenderOrderReceipt() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (!urlParams.has('orderSuccess')) return;
+            const lastOrder = JSON.parse(localStorage.getItem('lastCompletedOrder'));
+            if (!lastOrder) return;
+            const overlay = document.getElementById('receipt-modal-overlay');
+            overlay.classList.add('active');
+            document.getElementById('node-order-id').innerText = lastOrder.orderId;
+            document.getElementById('node-order-date').innerText = lastOrder.date;
+            document.getElementById('node-payment-method').innerText = lastOrder.paymentMethod;
+            document.getElementById('node-customer-name').innerText = lastOrder.customer.name;
+            document.getElementById('node-customer-phone').innerText = lastOrder.customer.phone;
+            document.getElementById('node-customer-address').innerText = `${lastOrder.customer.address}, ${lastOrder.customer.city}`;
+            document.getElementById('node-total-price').innerText = lastOrder.total;
+            const itemsContainer = document.getElementById('node-items-list');
+            itemsContainer.innerHTML = lastOrder.items.map(item => `<div class="node-item-row"><span>${item.name} ${item.size ? `(Size: ${item.size})` : ''} (x${item.qty})</span><span>E£${(item.price * item.qty).toFixed(2)}</span></div>`).join('');
+            setTimeout(() => {
+                const receiptNode = document.getElementById('receipt-capture-node');
+                html2canvas(receiptNode, { scale: 2, backgroundColor: '#ffffff' }).then(canvas => {
+                    const imageDataUrl = canvas.toDataURL('image/png');
+                    const imgElement = document.getElementById('generated-receipt-img');
+                    imgElement.src = imageDataUrl;
+                    document.getElementById('receipt-loader').style.display = 'none';
+                    document.getElementById('receipt-content-box').style.display = 'block';
+                    document.getElementById('btn-save-receipt').onclick = function() { const a = document.createElement('a'); a.href = imageDataUrl; a.download = `EGYPTIAN_KING_RECEIPT_${lastOrder.orderId}.png`; a.click(); };
+                    document.getElementById('btn-copy-receipt').onclick = function() { canvas.toBlob(blob => { if (navigator.clipboard && window.ClipboardItem) { const item = new ClipboardItem({ 'image/png': blob }); navigator.clipboard.write([item]).then(() => { showToast('Receipt image copied to clipboard!'); }); } else { showToast('Copy to clipboard is not supported on this browser.'); } }); };
+                });
+            }, 1200);
+        }
+        function closeReceiptModal() { document.getElementById('receipt-modal-overlay').classList.remove('active'); window.history.replaceState({}, document.title, window.location.pathname); }
+        window.addEventListener('DOMContentLoaded', checkAndRenderOrderReceipt);
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    <script src="auth.js"></script>
+<script src="newsletter.js"></script>
+
+<script>(function(){const header=document.querySelector('body>header');if(!header)return;const update=()=>header.classList.toggle('scrolled',window.scrollY>50);update();window.addEventListener('scroll',update,{passive:true});})();</script>
+<script>(function(){const h=document.querySelector('body>header');if(!h)return;const spacer=document.createElement('div');spacer.setAttribute('aria-hidden','true');spacer.style.height=h.getBoundingClientRect().height+'px';spacer.style.pointerEvents='none';h.parentNode.insertBefore(spacer,h);let start=spacer.getBoundingClientRect().top+window.scrollY;const update=()=>{const active=window.scrollY>=start;h.classList.toggle('tek-fixed-visible',active);h.classList.toggle('scrolled',active&&window.scrollY>start+50)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',()=>{start=spacer.getBoundingClientRect().top+window.scrollY;spacer.style.height=h.getBoundingClientRect().height+'px';update()},{passive:true})})();</script>
 </body>
 </html>
