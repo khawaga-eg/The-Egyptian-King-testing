@@ -80,13 +80,17 @@ pre, code { white-space:pre-wrap; word-break:break-word; }
 
         .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; margin: 2rem auto; padding: 0 2rem 4rem; }
         .gallery { display: flex; flex-direction: column; gap: 1rem; }
-        .main-image-wrapper { width: 100%; aspect-ratio: 1/1.2; background: var(--bg-alt); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        .main-image { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
-        .thumbnails { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .thumb { width: 80px; height: 100px; border-radius: 6px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.3s; background: var(--bg-alt); }
-        .thumb img { width: 100%; height: 100%; object-fit: cover; }
-        .thumb.active { border-color: var(--text-main); }
-        .thumb:hover { border-color: var(--accent); }
+        .main-image-wrapper { width: 100%; aspect-ratio: 1/1.2; background: #f7f6f3; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); cursor: zoom-in; }
+        .main-image { display:block; width:100%; height:100%; object-fit:contain; transition:opacity .3s ease; }
+        .model-gallery-section { width:min(1100px,calc(100% - 32px)); margin:0 auto 4rem; }
+        .model-gallery-heading { font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; margin:0 0 1.25rem; }
+        .model-gallery { display:flex; flex-direction:column; gap:1.25rem; }
+        .model-photo-button { display:block; width:100%; padding:0; border:0; border-radius:8px; overflow:hidden; background:#f7f6f3; cursor:zoom-in; }
+        .model-photo-button img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; }
+        .image-viewer { position:fixed; inset:0; z-index:20000; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.94); cursor:zoom-out; }
+        .image-viewer.active { display:flex; }
+        .image-viewer img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+        .image-viewer-close { position:absolute; top:18px; right:22px; width:44px; height:44px; border:1px solid rgba(255,255,255,.5); border-radius:50%; background:transparent; color:#fff; font-size:30px; line-height:1; cursor:pointer; }
 
         .product-details { display: flex; flex-direction: column; justify-content: center; }
         .product-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem; line-height: 1.1; }
@@ -193,8 +197,9 @@ body>header.scrolled img{transform:scale(.846)}
 
     <div class="product-layout">
         <div class="gallery">
-            <div class="main-image-wrapper"><img id="main-img" src="" alt="Product Image" class="main-image"></div>
-            <div class="thumbnails" id="thumbs"></div>
+            <div class="main-image-wrapper" onclick="openImageViewer(document.getElementById('main-img').src)">
+                <img id="main-img" src="" alt="Product Image" class="main-image">
+            </div>
         </div>
         <div class="product-details">
             <h1 class="product-title" id="p-title">Loading...</h1>
@@ -212,11 +217,21 @@ body>header.scrolled img{transform:scale(.846)}
     </div>
 
 
+    <section class="model-gallery-section" id="model-gallery-section" aria-label="Product model photos">
+      <h2 class="model-gallery-heading" id="model-gallery-heading">ON MODEL</h2>
+      <div class="model-gallery" id="model-gallery"></div>
+    </section>
+
     <section class="tek-size-guide" id="tek-size-guide" aria-label="KHAWAGA hoodie and pants size chart">
-      <img src="https://i.postimg.cc/pr9pYXWp/IMG-5570.jpg"
-           alt="KHAWAGA hoodie and Y2K wide-leg pants size charts, including measurements and fit details"
+      <img src="https://i.postimg.cc/fLgMD2MD/51a4cd98-d938-46e4-8e09-080d7295bf16.webp"
+           alt="KHAWAGA size chart"
            loading="lazy" decoding="async">
     </section>
+
+    <div class="image-viewer" id="image-viewer" aria-hidden="true" onclick="closeImageViewer(event)">
+      <button class="image-viewer-close" type="button" aria-label="Close image" onclick="closeImageViewer()">×</button>
+      <img id="image-viewer-img" src="" alt="Expanded product photo">
+    </div>
 
     <footer class="tek-footer" id="site-footer"><div class="tek-footer-shell"><div class="tek-footer-grid">
 <div class="tek-footer-brand"><h3>KHAWAGA</h3><p>Redefining luxury streetwear through historical grandeur and high-grade textile engineering. Designed in Cairo, worn worldwide.</p><div class="tek-footer-socials"><a href="https://www.instagram.com/the_egyptian_king_official" aria-label="Instagram" target="_blank" rel="noopener">IG</a><a href="https://www.facebook.com/the.egyptian.king.official" aria-label="Facebook" target="_blank" rel="noopener">FB</a><a href="https://x.com/the_egyptian___?s=11" aria-label="X" target="_blank" rel="noopener">X</a></div></div>
@@ -250,24 +265,51 @@ body>header.scrolled img{transform:scale(.846)}
             document.getElementById('p-stars').innerHTML = '★'.repeat(r) + '☆'.repeat(5 - r) + ` <span>(${currentProduct.reviews} reviews)</span>`;
             
             document.getElementById('main-img').src = currentProduct.images[0];
+            document.getElementById('main-img').alt = currentProduct.name;
             
-            // Generate thumbnails if there are multiple images
-            const thumbsContainer = document.getElementById('thumbs');
-            thumbsContainer.innerHTML = '';
-            if (currentProduct.images.length > 1) {
-                currentProduct.images.forEach((imgUrl, index) => {
-                    const thumb = document.createElement('div');
-                    thumb.className = 'thumb' + (index === 0 ? ' active' : '');
-                    thumb.innerHTML = `<img src="${imgUrl}" alt="Thumb ${index + 1}">`;
-                    thumb.onclick = () => { 
-                        document.getElementById('main-img').src = imgUrl; 
-                        document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active')); 
-                        thumb.classList.add('active'); 
-                    };
-                    thumbsContainer.appendChild(thumb);
-                });
-            }
+            // Show model photos below the product details in their saved order.
+            const modelGallery = document.getElementById('model-gallery');
+            const modelSection = document.getElementById('model-gallery-section');
+            const modelPhotos = (currentProduct.images || []).slice(1);
+            modelGallery.innerHTML = '';
+            modelSection.style.display = modelPhotos.length ? 'block' : 'none';
+            document.getElementById('model-gallery-heading').textContent = currentProduct.name + ' — ON MODEL';
+            modelPhotos.forEach((imgUrl, index) => {
+                const photoButton = document.createElement('button');
+                photoButton.type = 'button';
+                photoButton.className = 'model-photo-button';
+                photoButton.setAttribute('aria-label', 'View model photo ' + (index + 1));
+                const photo = document.createElement('img');
+                photo.src = imgUrl;
+                photo.alt = currentProduct.name + ' model photo ' + (index + 1);
+                photo.loading = 'lazy';
+                photo.decoding = 'async';
+                photoButton.appendChild(photo);
+                photoButton.addEventListener('click', () => openImageViewer(imgUrl));
+                modelGallery.appendChild(photoButton);
+            });
         }
+
+        function openImageViewer(imageUrl) {
+            const viewer = document.getElementById('image-viewer');
+            document.getElementById('image-viewer-img').src = imageUrl;
+            viewer.classList.add('active');
+            viewer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageViewer(event) {
+            if (event && event.target.id !== 'image-viewer') return;
+            const viewer = document.getElementById('image-viewer');
+            viewer.classList.remove('active');
+            viewer.setAttribute('aria-hidden', 'true');
+            document.getElementById('image-viewer-img').src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeImageViewer();
+        });
 
         document.querySelectorAll('.size-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); selectedSize = btn.innerText; }); });
 
