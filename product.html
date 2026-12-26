@@ -258,7 +258,11 @@ body>header.scrolled img{transform:scale(.846)}
             let r = Math.round(currentProduct.rating);
             document.getElementById('p-stars').innerHTML = '★'.repeat(r) + '☆'.repeat(5 - r) + ` <span>(${currentProduct.reviews} reviews)</span>`;
             
-            document.getElementById('main-img').src = currentProduct.images[0];
+            const mainImage = document.getElementById('main-img');
+            mainImage.loading = 'eager';
+            mainImage.decoding = 'sync';
+            mainImage.fetchPriority = 'high';
+            mainImage.src = currentProduct.images[0];
             document.getElementById('main-img').alt = currentProduct.name;
             
             // Show model photos below the product details in their saved order.
@@ -274,7 +278,9 @@ body>header.scrolled img{transform:scale(.846)}
                 const photo = document.createElement('img');
                 photo.src = imgUrl;
                 photo.alt = currentProduct.name + ' model photo ' + (index + 1);
-                photo.loading = 'lazy';
+                photo.loading = 'eager';
+                photo.decoding = 'sync';
+                photo.fetchPriority = 'high';
                 photo.decoding = 'async';
                 photoFrame.appendChild(photo);
                 modelGallery.appendChild(photoFrame);
