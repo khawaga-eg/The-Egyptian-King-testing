@@ -1,1326 +1,446 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Shop All — KHAWAGA</title>
-    <link rel="icon" type="image/png" href="https://i.postimg.cc/06443Tdn/khawaga-logo-white-bg.png">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- ===== FIREBASE SDK (Moved to top so it loads before the page) ===== -->
-    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
-    <script src="auth.js"></script>
+<head> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Shop All — THE EGYPTIAN KING</title>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVG6CP5R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="description" content="Shop premium 500 GSM heavyweight hoodies and streetwear. Designed in Cairo, shipped worldwide.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/shop.html">
 
-    <!-- ===== GOOGLE ANALYTICS 4 (GA4) ===== -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR0FBN0PRV"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZR0FBN0PRV');
-    </script>
+<link rel="icon" type="image/png" href="https://i.postimg.cc/T2cfkDwB/c4ab82a2-8641-4cc5-ae5-f439e5238d43.png">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/T2cfkDwB/c4ab82a2-8641-4cc5-ae5-f439e5238d43.png">
+<meta name="theme-color" content="#0a0a0c">
 
-    <!-- ===== META PIXEL CODE ===== -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1099053245985344');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1099053245985344&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/shop.html">
+<meta property="og:title" content="Shop All Hoodies & Streetwear — THE EGYPTIAN KING">
+<meta property="og:description" content="Shop premium 500 GSM heavyweight hoodies and streetwear. Designed in Cairo, shipped worldwide.">
+<meta property="og:image" content="https://i.postimg.cc/T2cfkDwB/c4ab82a2-8641-4cc5-ae5-f439e5238d43.png">
+<meta property="og:site_name" content="THE EGYPTIAN KING">
 
-    <!-- Live PayPal SDK Integration -->
-    <script src="https://www.paypal.com/sdk/js?client-id=BAAgKA8H86lAKZg1vOkx1EnhPnRcbelVZKjmQnxn3GpjUAJJDR07dJWGbfeCIvIpwMkgukTtRZqIxkIocw&currency=USD&components=buttons,card-fields"></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/shop.html">
+<meta name="twitter:title" content="Shop All Hoodies & Streetwear — THE EGYPTIAN KING">
+<meta name="twitter:description" content="Premium 500 GSM heavyweight hoodies. Designed in Cairo, shipped worldwide.">
+<meta name="twitter:image" content="https://i.postimg.cc/T2cfkDwB/c4ab82a2-8641-4cc5-ae5-f439e5238d43.png">
 
     <style>
-        :root {
-            --bg:#ffffff;
-            --bg-alt:#faf9f7;
-            --text-main:#0a0a0a;
-            --text-muted:#6b6b6b;
-            --accent:#bfa15f;
-            --accent-dark:#9a7f3e;
-            --border:#e8e6e1;
-            --btn-bg:#0a0a0a;
-            --btn-text:#fff;
-            --sale:#c8102e;
+        :root { --bg:#ffffff; --bg-alt:#faf9f7; --text-main:#0a0a0a; --text-muted:#6b6b6b; --accent:#bfa15f; --border:#e8e6e1; --btn-bg:#0a0a0a; --sale:#c8102e;
+        --font-body:'Manrope',Arial,sans-serif;
+        --font-display:'Space Grotesk','Manrope',Arial,sans-serif;
         }
+/* ===== MOBILE ANTI-SIDE-SCROLL FIX ===== */
+html, body { max-width:100vw; overflow-x:hidden; overflow-wrap:break-word; }
+img, video, svg, iframe, table, canvas { max-width:100%; height:auto; }
+pre, code { white-space:pre-wrap; word-break:break-word; }
+.grid, .product-grid, .footer-grid, .checkout-layout, .shop-layout, [style*="grid"] { max-width:100%; }
+.section, header, footer, section, main, aside, nav { max-width:100%; box-sizing:border-box; }
+@media (max-width:768px) {
+  body { font-size:16px; -webkit-text-size-adjust:100%; }
+  input, select, textarea { font-size:16px; } /* stops iOS zoom on focus */
+}
+/* ===== END FIX ===== */
 
-        * { box-sizing:border-box; margin:0; padding:0; font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:var(--font-body); -webkit-font-smoothing:antialiased; }
         html { scroll-behavior:smooth; -webkit-text-size-adjust: 100%; }
         body { background:var(--bg); color:var(--text-main); overflow-x:hidden; width:100%; }
         a { text-decoration: none; color: inherit; }
-
-        /* ===== Toast ===== */
         .toast-container { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); z-index:10000; display:flex; flex-direction:column; gap:1rem; align-items:center; pointer-events:none; max-width:90%; }
         .toast-message { background:#0a0a0a; color:#fff; padding:1rem 2.5rem; border-radius:2px; font-weight:600; font-size:0.85rem; letter-spacing:0.5px; box-shadow:0 20px 40px rgba(0,0,0,0.25); opacity:0; transform:translateY(20px); transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1); text-align:center; word-wrap:break-word; border-left:3px solid var(--accent); }
         .toast-message.show { opacity:1; transform:translateY(0); }
-
-        /* ===== Header ===== */
-        header {
-            background:rgba(255,255,255,0.98);
-            backdrop-filter:blur(20px);
-            -webkit-backdrop-filter:blur(20px);
-            border-bottom:1px solid var(--border);
-            padding:1.1rem clamp(1.2rem,5vw,3.5rem);
-            position:sticky;
-            top:0;
-            z-index:100;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            transition:padding 0.3s ease;
-        }
+        header { background:rgba(255,255,255,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.1rem clamp(1.2rem,5vw,3.5rem); position:sticky; top:0; z-index:100; display:flex; justify-content:space-between; align-items:center; }
         header.scrolled { padding:0.85rem clamp(1.2rem,5vw,3.5rem); }
-        
         .nav-left { flex: 1; }
-        
         .brand-logo { flex: 0 0 auto; text-decoration: none; display: flex; justify-content: center; align-items: center; }
-        .logo-img { height: 26px; width: auto; object-fit: contain; transition: height 0.3s ease, opacity 0.3s ease; }
-        header.scrolled .logo-img { height: 22px; }
-        .brand-logo:hover .logo-img { opacity: 0.8; }
-
+        .logo-img { height: 26px; width: auto; object-fit: contain; }
         .nav-actions { flex: 1; display:flex; gap:1.5rem; align-items:center; position:relative; justify-content: flex-end; }
-        .icon-btn { background:none; border:none; cursor:pointer; font-size:1.15rem; color:#0a0a0a; position:relative; text-decoration:none; display:flex; align-items:center; transition:opacity 0.3s, transform 0.3s; }
-        .icon-btn:hover { opacity:0.65; transform:translateY(-1px); }
+        .icon-btn { background:none; border:none; cursor:pointer; font-size:1.15rem; color:#0a0a0a; position:relative; text-decoration:none; display:flex; align-items:center; }
         .icon-btn svg { width:22px; height:22px; stroke:#0a0a0a; stroke-width:1.5; fill:none; }
-        .cart-count { position:absolute; top:-6px; right:-10px; background:var(--accent); color:#fff; font-size:0.6rem; font-weight:800; min-width:18px; height:18px; padding:0 4px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; }
-
+        .cart-count { position:absolute; top:-6px; right:-10px; background:var(--accent); color:#fff; font-size:0.6rem; font-weight:800; min-width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
         .dropdown-wrapper { position:relative; }
-        .menu-toggle-btn { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-main); display:flex; align-items:center; padding:0.25rem; transition:transform 0.3s; }
-        .menu-toggle-btn:hover { transform:rotate(90deg); }
-
-        .dropdown-menu { position:absolute; top:calc(100% + 18px); right:0; width:340px; background:#0a0a0a; color:#fff; border-radius:4px; padding:1.75rem; display:none; flex-direction:column; gap:1.5rem; box-shadow:0 25px 60px rgba(0,0,0,0.4); border:1px solid #222; z-index:1000; text-align:left; opacity:0; transform:translateY(-10px); transition:opacity 0.3s, transform 0.3s; }
-        .dropdown-menu.active { display:flex; opacity:1; transform:translateY(0); }
+        .menu-toggle-btn { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-main); display:flex; align-items:center; padding:0.25rem; }
+        .dropdown-menu { position:absolute; top:calc(100% + 18px); right:0; width:340px; background:#0a0a0a; color:#fff; border-radius:4px; padding:1.75rem; display:none; flex-direction:column; gap:1.5rem; box-shadow:0 25px 60px rgba(0,0,0,0.4); border:1px solid #222; z-index:1000; }
+        .dropdown-menu.active { display:flex; }
         .dropdown-section { border-bottom:1px solid #1c1c1c; padding-bottom:1.25rem; }
         .dropdown-section:last-child { border-bottom:none; padding-bottom:0; }
-        .dropdown-title { font-family:'Cinzel',serif; font-size:0.7rem; font-weight:800; color:var(--accent); letter-spacing:3px; text-transform:uppercase; margin-bottom:1rem; }
+        .dropdown-title { font-family:var(--font-display); font-size:0.7rem; font-weight:700; color:var(--accent); letter-spacing:3px; text-transform:uppercase; margin-bottom:1rem; }
         .dropdown-links { list-style:none; display:flex; flex-direction:column; gap:0.7rem; }
-        .dropdown-links a { color:#fff; text-decoration:none; font-size:0.82rem; font-weight:500; text-transform:uppercase; letter-spacing:1.2px; transition:color 0.3s, padding-left 0.3s; display:inline-block; }
-        .dropdown-links a:hover { color:var(--accent); padding-left:6px; }
+        .dropdown-links a { color:#fff; text-decoration:none; font-size:0.82rem; font-weight:500; text-transform:uppercase; letter-spacing:1.2px; }
         .dropdown-text { font-size:0.78rem; color:#888; line-height:1.6; margin-bottom:0.85rem; }
 
-        /* ===== Shop Hero ===== */
-        .shop-hero {
-            background: #0a0a0a;
-            color: #fff;
-            text-align: center;
-            padding: 6rem 2rem 5rem;
-            position: relative;
-            overflow: hidden;
-        }
-        .shop-hero::after {
-            content: '';
-            position: absolute;
-            bottom: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(191,161,95,0.15) 0%, transparent 70%);
-            z-index: 1;
-        }
-        .shop-hero h1 {
-            font-family: 'Cinzel', serif;
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 900;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 2;
-        }
-        .shop-hero p {
-            color: #aaa;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            font-weight: 500;
-            position: relative;
-            z-index: 2;
-        }
+        .shop-hero { background: #0a0a0a; color: #fff; text-align: center; padding: 6rem 2rem 5rem; }
+        .shop-hero h1 { font-family:var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 1rem; }
+        .shop-hero p { color: #aaa; letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; }
 
-        /* ===== Shop Layout ===== */
-        .shop-layout {
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 3rem;
-            max-width: 1500px;
-            margin: 0 auto;
-            padding: 4rem clamp(1.2rem, 5vw, 3.5rem);
-        }
-
-        .sidebar {
-            border-right: 1px solid var(--border);
-            padding-right: 2rem;
-            position: sticky;
-            top: 100px;
-            height: fit-content;
-        }
-        .sidebar h3 {
-            font-family: 'Cinzel', serif;
-            font-size: 0.9rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-        }
+        .shop-layout { display: block; width: 100%; max-width: 1500px; margin: 0 auto; padding: 3rem clamp(1.2rem, 5vw, 3.5rem); }
+        .toolbar { width: 100%; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; align-items: start; }
+        .sidebar { grid-column: auto; grid-row: auto; border-right: 1px solid var(--border); padding-right: 1.25rem; position: static; height: auto; min-width: 0; }
+        .sidebar h3 { margin-bottom: 1.25rem; }
+        .filter-list { flex-direction: column; flex-wrap: nowrap; gap: 0.8rem; }
+        .sidebar-block { display: block; }
+        .sidebar h3 { font-family:var(--font-display); font-weight: 700; font-size: 0.9rem; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
         .filter-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
-        .filter-btn {
-            background: none;
-            border: none;
-            text-align: left;
-            cursor: pointer;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            padding: 2px 0;
-        }
+        .filter-btn { background: none; border: none; text-align: left; cursor: pointer; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s ease; padding: 2px 0; }
         .filter-btn:hover { color: var(--accent); padding-left: 5px; }
         .filter-btn.active { color: var(--text-main); font-weight: 800; }
         .filter-btn.active::before { content: '— '; color: var(--accent); }
-
         .sidebar-block { margin-top: 2.5rem; }
-        .size-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.5rem;
-        }
-        .size-btn {
-            padding: 0.6rem;
-            border: 1px solid var(--border);
-            background: #fff;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.75rem;
-            transition: all 0.2s;
-            border-radius: 2px;
-        }
+        .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+        .size-btn { padding: 0.6rem; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 700; font-size: 0.75rem; transition: all 0.2s; border-radius: 2px; }
         .size-btn:hover { border-color: var(--text-main); }
         .size-btn.active { background: var(--text-main); color: #fff; border-color: var(--text-main); }
 
-        /* ===== Toolbar ===== */
-        .toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
         .toolbar-left p { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 1px; }
-        .toolbar-right { display: flex; align-items: center; gap: 0.5rem; }
-        .sort-dropdown {
-            padding: 0.6rem 1rem;
-            border: 1px solid var(--border);
-            background: #fff;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            outline: none;
-            border-radius: 2px;
-            transition: border-color 0.3s;
-        }
-        .sort-dropdown:hover { border-color: var(--text-main); }
+        .sort-dropdown { padding: 0.6rem 1rem; border: 1px solid var(--border); background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; outline: none; border-radius: 2px; }
 
-        /* ===== Product Grid ===== */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-            gap: 2.5rem 1.5rem;
-        }
-        .product-card {
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-            position: relative;
-        }
-        .product-img-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1/1.2;
-            background: var(--bg-alt);
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-        }
-        .product-img-wrapper img {
-            width: 100%; height: 100%; object-fit: cover;
-            transition: transform 0.6s ease;
-        }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 2.5rem 1.5rem; }
+        .product-card { display: flex; flex-direction: column; cursor: pointer; position: relative; }
+        .product-img-wrapper { position: relative; width: 100%; aspect-ratio: 1/1.2; background: var(--bg-alt); border-radius: 4px; overflow: hidden; margin-bottom: 1rem; }
+        .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .product-card:hover .product-img-wrapper img { transform: scale(1.06); }
-
-        .product-badges {
-            position: absolute; top: 12px; left: 12px;
-            display: flex; flex-direction: column; gap: 6px; z-index: 2;
-        }
-        .badge {
-            font-size: 0.6rem; font-weight: 800;
-            letter-spacing: 1.5px; text-transform: uppercase;
-            padding: 4px 10px; border-radius: 2px;
-        }
+        .product-badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+        .badge { font-size: 0.6rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; }
         .badge.new { background: #0a0a0a; color: #fff; }
-        .badge.sale { background: var(--sale); color: #fff; }
         .badge.bestseller { background: var(--accent); color: #fff; }
-
-        .quick-add {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            background: rgba(10,10,10,0.95); color: #fff;
-            backdrop-filter: blur(5px); padding: 0.95rem;
-            text-align: center; font-weight: 700; font-size: 0.72rem;
-            text-transform: uppercase; letter-spacing: 2px;
-            transform: translateY(100%);
-            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
-            border: none; cursor: pointer; width: 100%;
-        }
+        .badge.hot { background: #c8102e; color: #fff; }
+        .badge.sale { background:#c8102e; color:#fff; box-shadow:0 3px 10px rgba(200,16,46,.18); }
+        .quick-add { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(10,10,10,0.98); color: #fff; backdrop-filter: blur(5px); padding: 1.1rem; text-align: center; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; transform: translateY(100%); transition: transform 0.4s; border: none; cursor: pointer; width: 100%; }
         .product-card:hover .quick-add { transform: translateY(0); }
-        .quick-add:hover { background: var(--accent); }
-
-        .model-thumbnails { display:flex; gap:6px; overflow-x:auto; margin:0 0 0.75rem; scrollbar-width:thin; }
-        .model-thumbnails img { width:48px; height:58px; object-fit:cover; flex:0 0 auto; border:1px solid var(--border); border-radius:2px; }
+        .quick-add:hover { background: var(--accent); color: #0a0a0a; }
+        
         .product-info { padding: 0 0.25rem; }
-        .product-title {
-            font-size: 0.95rem; font-weight: 700;
-            margin-bottom: 0.4rem; letter-spacing: 0.3px;
-            transition: color 0.3s;
-        }
-        .product-card:hover .product-title { color: var(--accent); }
-        .product-price {
-            font-size: 0.92rem; color: var(--text-main);
-            font-weight: 700; display: flex; gap: 8px; align-items: center;
-        }
-        .product-price .old-price {
-            color: var(--text-muted); text-decoration: line-through;
-            font-weight: 400; font-size: 0.85rem;
-        }
-        .star-rating {
-            font-size: 0.75rem; margin-bottom: 0.45rem;
-            color: var(--accent); letter-spacing: 1px;
-            display: flex; align-items: center; gap: 6px;
-        }
+        .star-rating { font-size: 0.75rem; margin-bottom: 0.45rem; color: var(--accent); letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
         .star-rating span { color: var(--text-muted); font-size: 0.72rem; font-weight: 400; }
+        
+        .brand-name { font-size: 0.65rem; font-weight: 300; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 0.25rem; }
+        
+        .product-title { font-family:var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; transition: color 0.3s; letter-spacing: -0.01em; }
+        .product-card:hover .product-title { color: var(--accent); }
+        .product-price { font-size: 0.92rem; color: var(--text-main); font-weight: 700; }
+        .product-price .old-price { color:#858585; text-decoration:line-through; text-decoration-color:#c8102e; font-size:.82rem; font-weight:500; margin-right:7px; }
+        .product-price .sale-price { color:#c8102e; font-weight:900; }
 
-        /* ===== Membership Section ===== */
-        .membership-section {
-            background: #0a0a0a;
-            color: #fff;
-            padding: 6rem 2rem;
-            margin-top: 6rem;
-            width: 100%;
-            box-sizing: border-box;
-            display: block;
-            overflow: hidden;
-        }
-        .membership-inner { 
-            max-width: 1200px; 
-            margin: 0 auto; 
-            display: block;
-        }
-        .membership-header { 
-            text-align: center; 
-            margin-bottom: 4rem; 
-            display: block;
-            width: 100%;
-        }
-        .membership-header .eyebrow { font-size: 0.7rem; color: var(--accent); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem; display: inline-block; }
-        .membership-header h2 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: 2px; margin-bottom: 1rem; }
-        .membership-header p { color: #888; font-size: 0.9rem; letter-spacing: 1px; }
-
-        .plan-grid { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 1.5rem; 
-            align-items: stretch;
-        }
-        .plan-card {
-            background: #111; 
-            border: 1px solid #222; 
-            border-radius: 4px;
-            padding: 2.5rem 2rem; 
-            text-align: center; 
-            position: relative;
-            transition: all 0.3s ease; 
-            display: flex; 
-            flex-direction: column;
-            min-height: 420px;
-        }
-        .plan-card:hover { border-color: #333; transform: translateY(-5px); }
-        .plan-card.premium { border-color: var(--accent); background: linear-gradient(180deg, rgba(191,161,95,0.05) 0%, #111 100%); }
-
-        .plan-badge {
-            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-            background: var(--accent); color: #000; font-size: 0.65rem; font-weight: 800;
-            padding: 6px 16px; border-radius: 2px; letter-spacing: 1.5px; text-transform: uppercase;
-            opacity: 0; transition: opacity 0.3s ease; white-space: nowrap;
-        }
-        .plan-card.active-plan .plan-badge { opacity: 1; }
-
-        .plan-name { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
-        .plan-price { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.25rem; display: block; }
-        .plan-price span { font-size: 0.8rem; font-weight: 400; color: #888; }
-        .plan-desc { font-size: 0.8rem; color: #666; margin-bottom: 2rem; min-height: 35px; display: block; }
-
-        .plan-features { list-style: none; text-align: left; margin-bottom: 2rem; flex-grow: 1; padding: 0; }
-        .plan-features li { font-size: 0.85rem; color: #aaa; margin-bottom: 0.85rem; display: flex; align-items: flex-start; gap: 10px; }
-        .plan-features li::before { content: '✓'; color: var(--accent); font-weight: 800; flex-shrink: 0; }
-        .plan-features li.disabled { color: #444; }
-        .plan-features li.disabled::before { content: '✕'; color: #444; }
-
-        .btn-plan {
-            width: 100%; padding: 1rem; border-radius: 2px; font-weight: 700; font-size: 0.75rem;
-            text-transform: uppercase; letter-spacing: 2px; cursor: pointer; border: 1px solid #333;
-            background: transparent; color: #fff; transition: all 0.3s ease;
-            margin-top: auto;
-            display: block;
-            text-align: center;
-            text-decoration: none;
-        }
-        .btn-plan:hover { background: #fff; color: #000; border-color: #fff; }
-        .btn-plan.btn-upgrade { background: var(--accent); color: #000; border-color: var(--accent); }
-        .btn-plan.btn-upgrade:hover { background: #fff; border-color: #fff; }
-        .btn-plan.btn-current { background: #1c1c1c; color: #666; cursor: not-allowed; border-color: #1c1c1c; }
-
-        @media (max-width: 900px) { 
-            .plan-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; } 
-        }
-
-        /* ===== Footer ===== */
         footer { background: #0a0a0a; color: #fff; padding: 5rem 2rem 2rem; }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1300px; margin: 0 auto 3.5rem; }
         .footer-grid h5 { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; letter-spacing: 2px; color: #fff; }
         .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
-        .footer-grid a { color: #888; text-decoration: none; font-size: 0.85rem; transition: color 0.3s, padding-left 0.3s; }
-        .footer-grid a:hover { color: var(--accent); padding-left: 5px; }
-        .footer-brand p { color: #888; font-size: 0.88rem; line-height: 1.7; margin-top: 1rem; max-width: 340px; }
-        .footer-socials { display: flex; gap: 0.85rem; margin-top: 1.5rem; }
-        .footer-socials a { width: 38px; height: 38px; border: 1px solid #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; font-size: 0.85rem; transition: all 0.3s; }
-        .footer-socials a:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-        .footer-bottom { border-top: 1px solid #1c1c1c; padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1300px; margin: 0 auto; }
-        .footer-bottom .copyright { color: #666; font-size: 0.78rem; letter-spacing: 0.5px; }
-        .payment-icons { display: flex; gap: 8px; align-items: center; }
-        .payment-icon { background: #fff; color: #0a0a0a; padding: 4px 8px; border-radius: 3px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.5px; }
-
-        /* ===== Back to Top ===== */
-        .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 48px; height: 48px; background: #0a0a0a; color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 90; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+        .footer-grid a { color: #888; text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .footer-grid a:hover { color: var(--accent); }
+        .footer-bottom { border-top: 1px solid #1c1c1c; padding-top: 2rem; text-align: center; color: #666; font-size: 0.78rem; }
+        .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 48px; height: 48px; background: #0a0a0a; color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 90; }
         .back-to-top.visible { opacity: 1; visibility: visible; }
-        .back-to-top:hover { background: var(--accent); transform: translateY(-3px); }
-
-        /* ===== Upgrade Modal ===== */
-        .upgrade-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
-            display: none; justify-content: center; align-items: center; z-index: 99999; padding: 1rem;
-        }
-        .upgrade-overlay.active { display: flex; }
-        .upgrade-card {
-            background: #fff; width: 100%; max-width: 450px; border-radius: 12px;
-            padding: 3rem; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center;
-            position: relative; max-height: 90vh; overflow-y: auto;
-        }
-        .upgrade-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #666; transition: color 0.2s; }
-        .upgrade-close:hover { color: #0a0a0a; }
-        .upgrade-title { font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 900; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
-        .upgrade-subtitle { font-size: 0.85rem; color: #666; margin-bottom: 1.5rem; }
-        .upgrade-price { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-bottom: 2rem; }
-        .upgrade-pay-container { min-height: 50px; margin-bottom: 1.5rem; }
-        .upgrade-pay-container > div { margin-bottom: 10px; }
-
-        /* ===== Responsive ===== */
-        @media (max-width: 1024px) {
-            .shop-layout { grid-template-columns: 1fr; gap: 2rem; }
-            .sidebar {
-                position: static;
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-                padding-right: 0;
-                padding-bottom: 2rem;
-            }
-            .filter-list { flex-direction: row; flex-wrap: wrap; gap: 1rem; }
-            .sidebar-block { display: none; } 
-            .product-grid { grid-template-columns: repeat(3, 1fr); }
-            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-            .footer-brand { grid-column: 1 / -1; text-align: center; }
-            .footer-brand p { max-width: 500px; margin: 1rem auto 0; }
-            .footer-socials { justify-content: center; }
-        }
-
-        @media (max-width: 768px) {
-            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
-            .footer-bottom { justify-content: center; text-align: center; flex-direction: column; gap: 1.5rem; }
-        }
-
-        @media (max-width: 480px) {
-            .shop-hero { padding: 4rem 1.5rem 3rem; }
-            .shop-layout { padding: 3rem 1.25rem; }
-            .product-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
-            .footer-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
-            .footer-grid ul { align-items: center; }
-            .dropdown-menu { width: calc(100vw - 2rem); right: -0.5rem; }
-            .upgrade-card { padding: 2rem 1.5rem; }
-        }
+        @media (max-width: 1024px) { .shop-layout { grid-template-columns: 1fr; } .sidebar { position: static; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 2rem; } .filter-list { flex-direction: row; flex-wrap: wrap; gap: 1rem; } .sidebar-block { display: none; } .product-grid { grid-template-columns: repeat(3, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .product-grid { grid-template-columns: 1fr; } }
     </style>
+<style id="tek-footer-styles">
+.tek-footer{background:#08080b;color:#f4f3f7;padding:54px clamp(16px,4vw,54px) 22px;margin-top:0;font-family:inherit}
+.tek-footer-shell{position:relative;isolation:isolate;overflow:hidden;max-width:1440px;margin:0 auto;border:1px solid #292632;border-radius:18px;padding:clamp(28px,4vw,58px) clamp(22px,4vw,54px) 22px;background:#0c0b11}
+.tek-footer-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr 1.15fr 1.35fr;gap:clamp(22px,3vw,48px);padding-bottom:48px}
+.tek-footer-brand h3{font-size:17px;letter-spacing:2.1px;font-weight:800;margin:0 0 17px;color:#f7f5fa}
+.tek-footer-brand p,.tek-footer-contact p{color:#9995a3;font-size:13px;line-height:1.85;margin:0;max-width:330px}
+.tek-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.tek-footer-column h4{font-size:11px;letter-spacing:2px;font-weight:800;color:#a98bff;margin:2px 0 7px}
+.tek-footer-column>a{font-size:13px;line-height:1.5;color:#aaa6b2;text-decoration:none;transition:color .2s}
+.tek-footer-column>a:hover{color:#fff}
+.tek-footer-socials{display:flex;gap:10px;margin-top:23px}
+.tek-footer-socials a{height:34px;min-width:34px;padding:0 9px;border:1px solid #393542;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#d9d5e0;text-decoration:none;font-size:10px;font-weight:700}
+.tek-footer-socials a:hover{background:#a98bff;border-color:#a98bff;color:#100d17}
+.tek-footer-news-label{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#d8d1e7;margin-top:8px}
+.tek-footer-contact p{font-size:12px;margin-top:-7px}
+.tek-newsletter-form{display:flex;width:100%;max-width:340px;gap:7px;margin-top:3px}
+.tek-newsletter-form input{min-width:0;flex:1;width:100%;height:42px;border:1px solid #383341;border-radius:5px;background:#121018;color:#fff;padding:0 12px;font-size:12px;outline:none}
+.tek-newsletter-form input:focus{border-color:#a98bff}
+.tek-newsletter-form button{height:42px;padding:0 15px;border:0;border-radius:5px;background:#a98bff;color:#110d19;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.tek-newsletter-form button:disabled{opacity:.6;cursor:wait}
+.tek-newsletter-status{display:block;min-height:16px;color:#b9a5ff;font-size:11px;margin-top:7px}
+.tek-footer-watermark{position:relative;z-index:1;pointer-events:none;white-space:nowrap;text-align:center;font-size:clamp(34px,9.7vw,142px);line-height:.9;font-weight:900;letter-spacing:-.075em;color:rgba(255,255,255,.035);margin:-7px 0 27px;overflow:hidden}
+.tek-footer-bottom{position:relative;z-index:2;border-top:1px solid #292632;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#77727f;font-size:10px;letter-spacing:1px}
+.tek-payment-icons{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.tek-payment-icons span{border:1px solid #3a3542;border-radius:3px;padding:5px 7px;color:#c3becb;font-size:9px;font-weight:800;letter-spacing:.4px}
+.tek-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.tek-footer-grid{grid-template-columns:1fr 1fr}.tek-footer-brand{grid-column:1/-1}}
+@media(max-width:560px){.tek-footer{padding:30px 12px 14px}.tek-footer-shell{padding:25px 18px 18px;border-radius:13px}.tek-footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px;padding-bottom:30px}.tek-footer-brand{grid-column:1/-1}.tek-footer-contact{grid-column:1/-1}.tek-footer-watermark{font-size:12vw;margin:0 0 22px}.tek-footer-bottom{justify-content:center;text-align:center;flex-direction:column;font-size:9px}.tek-newsletter-form{max-width:none}}
+
+/* Site-wide consistent sticky header + shrinking logo */
+body>header{position:sticky;top:0;z-index:1000;transition:padding .28s ease,background-color .28s ease,backdrop-filter .28s ease}
+body>header img{height:26px;max-height:26px;width:auto;object-fit:contain;transition:height .28s ease,max-height .28s ease,opacity .28s ease}
+body>header.scrolled img{height:22px;max-height:22px}
+</style>
+    <link rel="stylesheet" href="events.css?v=1">
+<style id="tek-smooth-logo-override">
+body>header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;box-sizing:border-box!important;z-index:10000!important;visibility:hidden}
+body>header.tek-fixed-visible{visibility:visible!important}
+body>header img{transform:scale(1);transform-origin:center;transition:transform .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),max-height .35s cubic-bezier(.22,.61,.36,1)}
+body>header.scrolled img{transform:scale(.846)}
+</style>
 </head>
 <body>
+    <section id="tek-event-banner" aria-live="polite" aria-label="Current seasonal campaign"></section>
     <div class="toast-container"></div>
-
-    <!-- Header -->
     <header id="main-header">
         <div class="nav-left"></div>
         <a href="index.html" class="brand-logo">
-            <img src="https://i.postimg.cc/njnhFzsL/khawaga-logo-no-bg.png" alt="KHAWAGA" class="logo-img">
+            <img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King" class="logo-img">
         </a>
-
         <div class="nav-actions">
             <a href="cart.html" class="icon-btn" aria-label="Cart">
                 <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                 <span class="cart-count" id="nav-cart-count">0</span>
             </a>
-
             <div class="dropdown-wrapper">
-                <button class="menu-toggle-btn" onclick="toggleDropdown()" aria-label="Toggle navigation menu">☰</button>
+                <button class="menu-toggle-btn" onclick="toggleDropdown()">☰</button>
                 <div class="dropdown-menu" id="dropdown-menu">
-                    <div class="dropdown-section">
-                        <div class="dropdown-title">Navigation</div>
-                        <ul class="dropdown-links">
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="shop.html">Shop All</a></li>
-                            <li><a href="track.html">Track Order</a></li>
-                        </ul>
-                    </div>
-                    <div class="dropdown-section">
-                        <div class="dropdown-title">Support</div>
-                        <ul class="dropdown-links">
-                            <li><a href="terms.html">Shipping Info</a></li>
-                            <li><a href="terms.html">Returns & Exchanges</a></li>
-                            <li><a href="terms.html">FAQ</a></li>
-                            <li><a href="terms.html">Size Guide</a></li>
-                        </ul>
-                    </div>
-                    <div class="dropdown-section">
-                        <div class="dropdown-title">KHAWAGA</div>
-                        <p class="dropdown-text">Redefining luxury streetwear through historical grandeur and high-grade textile engineering.</p>
-                        <ul class="dropdown-links">
-                            <li><a href="https://www.instagram.com/the_egyptian_king10">Instagram</a></li>
-                            <li><a href="https://www.facebook.com/the_egyptian_king10">Facebook</a></li>
-                            <li><a href="https://x.com/the_egyptian___?s=11">Twitter</a></li>
-                        </ul>
-                    </div>
+                    <div class="dropdown-section"><div class="dropdown-title">Navigation</div><ul class="dropdown-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li><li><a href="track.html">Track Order</a></li></ul></div>
+                    <div class="dropdown-section"><div class="dropdown-title">Support</div><ul class="dropdown-links"><li><a href="terms.html">Shipping Info</a></li><li><a href="terms.html">Returns</a></li></ul></div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Shop Hero -->
     <section class="shop-hero">
         <h1>Shop All</h1>
         <p>Heavyweight Essentials & Premium Streetwear</p>
     </section>
 
-    <!-- Shop Layout -->
     <div class="shop-layout">
-        <!-- Sidebar -->
+        <div class="toolbar">
+            <div class="toolbar-left"><p id="product-count">Showing all products</p></div>
+            <div class="toolbar-right">
+                <select class="sort-dropdown" onchange="sortProducts(this.value)">
+                    <option value="featured">Sort by: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+        </div>
+        <div class="product-grid" id="shop-grid">
         <aside class="sidebar">
             <h3>Categories</h3>
             <ul class="filter-list">
                 <li><button class="filter-btn active" data-filter="all" onclick="filterProducts('all')">All Products</button></li>
-                <li><button class="filter-btn" data-filter="hoodies" onclick="filterProducts('hoodies')">Hoodies</button></li>
-                <li><button class="filter-btn" data-filter="pants" onclick="filterProducts('pants')">Pants</button></li>
+                <li><a href="hoodies.html" style="color:var(--text-muted);font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s ease;padding:2px 0;display:block;">Hoodies</a></li>
+                <li><a href="pants.html" style="color:var(--text-muted);font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s ease;padding:2px 0;display:block;">Pants</a></li>
                 <li><button class="filter-btn" data-filter="best" onclick="filterProducts('best')">Best Sellers</button></li>
             </ul>
-
             <div class="sidebar-block">
                 <h3>Sizes</h3>
                 <div class="size-grid">
-                    <button class="size-btn">S</button>
-                    <button class="size-btn active">M</button>
-                    <button class="size-btn">L</button>
-                    <button class="size-btn">XL</button>
-                    <button class="size-btn">XXL</button>
-                    <button class="size-btn">3XL</button>
+                    <button class="size-btn">S</button><button class="size-btn active">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">3XL</button>
                 </div>
             </div>
         </aside>
-
-        <!-- Main Content -->
-        <main>
-            <div class="toolbar">
-                <div class="toolbar-left">
-                    <p id="product-count">Showing all products</p>
-                </div>
-                <div class="toolbar-right">
-                    <select class="sort-dropdown" onchange="sortProducts(this.value)">
-                        <option value="featured">Sort by: Featured</option>
-                        <option value="price-asc">Price: Low to High</option>
-                        <option value="price-desc">Price: High to Low</option>
-                        <option value="rating">Top Rated</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="product-grid" id="shop-grid"></div>
-        </main>
-    </div>
-
-    <!-- Membership Plans -->
-    <section class="membership-section" id="membership-plans">
-        <div class="membership-inner">
-            <div class="membership-header">
-                <p class="eyebrow">Join The Kingdom</p>
-                <h2>Membership Tiers</h2>
-                <p>Unlock exclusive discounts and premium perks.</p>
-            </div>
-            <div class="plan-grid">
-                <!-- Basic Plan -->
-                <div class="plan-card" id="card-basic">
-                    <div class="plan-badge">UR CURRENT PLAN</div>
-                    <h3 class="plan-name">Basic</h3>
-                    <div class="plan-price">Free<span> /forever</span></div>
-                    <p class="plan-desc">The standard citizen experience.</p>
-                    <ul class="plan-features">
-                        <li>Account & Order History</li>
-                        <li>Standard Shipping Rates</li>
-                        <li>Access to General Drops</li>
-                        <li class="disabled">Product Discounts</li>
-                        <li class="disabled">Exclusive Gold Tags</li>
-                    </ul>
-                    <button class="btn-plan btn-current" onclick="upgradePlan('Basic')">Current Plan</button>
-                </div>
-
-                <!-- Standard Plan -->
-                <div class="plan-card" id="card-standard">
-                    <div class="plan-badge">UR CURRENT PLAN</div>
-                    <h3 class="plan-name">Standard</h3>
-                    <div class="plan-price">150 EGP<span> /month</span></div>
-                    <p class="plan-desc">For the regular streetwear enthusiast.</p>
-                    <ul class="plan-features">
-                        <li>Everything in Basic</li>
-                        <li><strong>10% Off</strong> All Products</li>
-                        <li>Free Standard Shipping</li>
-                        <li>2x Reward Points</li>
-                        <li class="disabled">Exclusive Gold Tags</li>
-                    </ul>
-                    <button class="btn-plan btn-upgrade" onclick="upgradePlan('Standard')">Upgrade to Standard</button>
-                </div>
-
-                <!-- Premium Plan -->
-                <div class="plan-card premium" id="card-premium">
-                    <div class="plan-badge">UR CURRENT PLAN</div>
-                    <h3 class="plan-name">Premium</h3>
-                    <div class="plan-price">300 EGP<span> /month</span></div>
-                    <p class="plan-desc">The ultimate monarch experience.</p>
-                    <ul class="plan-features">
-                        <li>Everything in Standard</li>
-                        <li><strong>20% Off</strong> All Products</li>
-                        <li>Free Express Shipping</li>
-                        <li>3x Reward Points</li>
-                        <li><strong>Exclusive Gold Tag</strong> on Hoodies</li>
-                    </ul>
-                    <button class="btn-plan btn-upgrade" onclick="upgradePlan('Premium')">Upgrade to Premium</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <h5>KHAWAGA</h5>
-                <p>Redefining luxury streetwear through historical grandeur and high-grade textile engineering. Designed in Cairo, worn worldwide.</p>
-                <div class="footer-socials">
-                    <a href="https://www.instagram.com/the_egyptian_king10" aria-label="Instagram">IG</a>
-                    <a href="https://www.facebook.com/the_egyptian_king10" aria-label="Facebook">FB</a>
-                    <a href="https://x.com/the_egyptian___?s=11" aria-label="Twitter">X</a>
-                    <a href="#" aria-label="TikTok">TT</a>
-                </div>
-            </div>
-            <div>
-                <h5>Shop</h5>
-                <ul>
-                    <li><a href="shop.html">All Products</a></li>
-                    <li><a href="shop.html">Hoodies</a></li>
-                    <li><a href="shop.html">New Arrivals</a></li>
-                    <li><a href="shop.html">Best Sellers</a></li>
-                </ul>
-            </div>
-            <div>
-                <h5>Support</h5>
-                <ul>
-                    <li><a href="track.html">Track Order</a></li>
-                    <li><a href="terms.html">Shipping Info</a></li>
-                    <li><a href="terms.html">Returns</a></li>
-                    <li><a href="terms.html">FAQ</a></li>
-                </ul>
-            </div>
-            <div>
-                <h5>Company</h5>
-                <ul>
-                    <li><a href="#">Our Story</a></li>
-                    <li><a href="#">Sustainability</a></li>
-                    <li><a href="#">Careers</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span class="copyright">© 2026 KHAWAGA. All rights reserved. WB 5.4</span>
-            <div class="payment-icons">
-                <span class="payment-icon">VISA</span>
-                <span class="payment-icon">MC</span>
-                <span class="payment-icon">AMEX</span>
-                <span class="payment-icon">PAYPAL</span>
-                <span class="payment-icon">APPLE</span>
-            </div>
-        </div>
-    </footer>
-
-    <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top">↑</button>
-
-    <!-- Upgrade Modal -->
-    <div class="upgrade-overlay" id="upgrade-overlay">
-        <div class="upgrade-card">
-            <button class="upgrade-close" onclick="closeUpgradeModal()">✕</button>
-            <h2 class="upgrade-title" id="upgrade-plan-name">Standard</h2>
-            <p class="upgrade-subtitle">Unlock exclusive perks and discounts.</p>
-            <div class="upgrade-price" id="upgrade-plan-price">150 EGP / month</div>
-            
-            <div class="upgrade-pay-container" id="upgrade-paypal-btn"></div>
-            <p style="font-size: 0.7rem; color: #999; margin-top: 0.5rem;">Secure payment powered by PayPal</p>
         </div>
     </div>
+
+    <footer class="tek-footer" id="site-footer">
+  <div class="tek-footer-shell">
+    <div class="tek-footer-grid">
+      <div class="tek-footer-brand">
+        <img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King official logo" style="display:block;width:min(100%,230px);height:auto;max-height:42px;object-fit:contain;object-position:left center;margin:0 0 17px;filter:brightness(0) invert(1);">
+        <p>Redefining luxury streetwear through historical grandeur and high-grade textile engineering. Designed in Cairo, worn worldwide.</p>
+        <div class="tek-footer-socials">
+          <a href="https://www.instagram.com/the_egyptian_king_official" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+          <a href="https://www.facebook.com/the.egyptian.king.official" aria-label="Facebook" target="_blank" rel="noopener">FB</a>
+          <a href="https://x.com/the_egyptian___?s=11" aria-label="X" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+      <div class="tek-footer-column">
+        <h4>MARKETPLACE</h4>
+        <a href="shop.html">All Products</a>
+        <a href="hoodies.html">Hoodies</a>
+        <a href="pants.html">Pants</a>
+        <a href="shop.html">New Arrivals</a>
+        <a href="shop.html">Best Sellers</a>
+      </div>
+      <div class="tek-footer-column">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+        <a href="index.html">Founders &amp; Leadership — OMAR GLELAH</a>
+        <a href="index.html">Our Story</a>
+        <a href="#site-footer">Contact</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div class="tek-footer-column tek-footer-contact">
+        <h4>CONTACT</h4>
+        <a href="mailto:2el.malek.2el.masry@gmail.com">2el.malek.2el.masry@gmail.com</a>
+        <span class="tek-footer-news-label">JOIN THE KINGDOM</span>
+        <p>Get updates on new drops and exclusive releases.</p>
+        <form class="tek-newsletter-form">
+          <label class="tek-sr-only" for="tek-news-footer">Your email address</label>
+          <input id="tek-news-footer" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe to newsletter">JOIN</button>
+        </form>
+        <span class="tek-newsletter-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tek-footer-watermark" aria-hidden="true">THE EGYPTIAN KING</div>
+    <div class="tek-footer-bottom">
+      <span>© 2026 THE EGYPTIAN KING. ALL RIGHTS RESERVED.</span>
+      <div class="tek-payment-icons"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span><span>APPLE PAY</span></div>
+    </div>
+  </div>
+</footer>
+
+    <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
 
     <script>
-        // ===== Dropdown =====
-        function toggleDropdown() {
-            document.getElementById('dropdown-menu').classList.toggle('active');
-        }
-        window.addEventListener('click', function(e) {
-            const wrapper = document.querySelector('.dropdown-wrapper');
-            if (wrapper && !wrapper.contains(e.target)) {
-                document.getElementById('dropdown-menu').classList.remove('active');
-            }
-        });
-
-        // ===== Toast =====
-        function showToast(message) {
-            let container = document.querySelector('.toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'toast-message';
-            toast.innerText = message;
-            container.appendChild(toast);
-            void toast.offsetWidth;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => { toast.remove(); }, 400);
-            }, 3000);
-        }
+        function toggleDropdown() { document.getElementById('dropdown-menu').classList.toggle('active'); }
+        window.addEventListener('click', function(e) { const wrapper = document.querySelector('.dropdown-wrapper'); if (wrapper && !wrapper.contains(e.target)) document.getElementById('dropdown-menu').classList.remove('active'); });
+        function showToast(message) { let container = document.querySelector('.toast-container'); const toast = document.createElement('div'); toast.className = 'toast-message'; toast.innerText = message; container.appendChild(toast); toast.classList.add('show'); setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000); }
         window.showToast = showToast;
 
-        // ===== Products Data (All 24 Items Included) =====
-        const rawProducts = [
-            {
-                "id": 1,
-                "name": "2aa5r Malek Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/zyRBp4ZF/2aa5r-malek-Hoodieimage.png",
-                "models": [
-                    "https://i.postimg.cc/64r18ysL/1st-model-pic-for-2aa5r-malek.png",
-                    "https://i.postimg.cc/fScgVJ4Y/2nd-model-pic-for-2aa5r-malek.png",
-                    "https://i.postimg.cc/n94wXC8G/3rd-model-pic-for-2aa5r-malek.png",
-                    "https://i.postimg.cc/hQL3XfFL/4th-model-pic-for-2aa5r-malek.png"
-                ]
-            },
-            {
-                "id": 2,
-                "name": "Umm Kulthoum Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/d7P0fnJP/2om-kalthoum-Hoodieimage.png",
-                "models": [
-                    "https://i.postimg.cc/RJ7bWNrg/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
-                    "https://i.postimg.cc/PvsRf17P/2nd-model-pic-for-2om-kalthoum.png",
-                    "https://i.postimg.cc/Zv8DWCkD/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
-                ]
-            },
-            {
-                "id": 3,
-                "name": "7aflet Share3 Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/3yXwQpw7/7aflet-share3-Hoodieimage.png",
-                "models": [
-                    "https://i.postimg.cc/m1f5Z7nh/1st-model-pic-for-radio-3ala-el-ba7r-7aflet-share3.png",
-                    "https://i.postimg.cc/BP9VZ2zb/2nd-model-pic-for-7aflet-share3.png",
-                    "https://i.postimg.cc/xNvFXcrx/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
-                ]
-            },
-            {
-                "id": 4,
-                "name": "Ghazl Banaat Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/mzTgLDcz/8azl-banaat-hoodie.png",
-                "models": [
-                    "https://i.postimg.cc/RJ7bWNrg/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
-                    "https://i.postimg.cc/zbRQ1xxJ/2nd-model-pic-for-8azl-banat.png"
-                ]
-            },
-            {
-                "id": 5,
-                "name": "Hall of Fame Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/DWkzN5nN/Hall-Of-Fame-Hoodie.png",
-                "models": [
-                    "https://i.postimg.cc/rRXPy5Hx/1st-model-pic-for-el-sfyncs-hall-of-fame.png",
-                    "https://i.postimg.cc/ctyb1fzg/2nd-model-pic-for-hall-of-fame.png",
-                    "https://i.postimg.cc/fSnrWYPX/3rd-model-pic-for-el-sfyncs-hall-of-fame.png",
-                    "https://i.postimg.cc/xNvFXcrx/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
-                ]
-            },
-            {
-                "id": 6,
-                "name": "Kayro El 2adyma Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/VdhvqmTS/kayro-el-2adyma-Hoodie.png",
-                "models": [
-                    "https://i.postimg.cc/2LQX1VpT/2nd-model-pic-for-kayro-el-gedyda.png",
-                    "https://i.postimg.cc/xNvFXcrx/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
-                ]
-            },
-            {
-                "id": 7,
-                "name": "Maleket 3omry Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/NKrMbZqD/Malekt-3omry-Hoodieimage.png",
-                "models": [
-                    "https://i.postimg.cc/PvWFCPGY/1st-model-pic-for-maleket-3omry-masr-om-el-donya.png",
-                    "https://i.postimg.cc/30XbkdM0/2nd-model-pic-for-maleket-3omry.png",
-                    "https://i.postimg.cc/0KYHzbgS/3rd-model-pic-for-maleket-3omry-masr-om-el-donya.png",
-                    "https://i.postimg.cc/9w5nXykd/4th-model-pic-for-maleket-3omry-masr-om-el-donya.png"
-                ]
-            },
-            {
-                "id": 8,
-                "name": "Masr Om El Donya Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/QBGMzShQ/masr-om-el-donya-Hoodieimage.png",
-                "models": [
-                    "https://i.postimg.cc/PvWFCPGY/1st-model-pic-for-maleket-3omry-masr-om-el-donya.png",
-                    "https://i.postimg.cc/64Jm6CPC/2nd-model-pic-for-masr-om-el-donya.png",
-                    "https://i.postimg.cc/0KYHzbgS/3rd-model-pic-for-maleket-3omry-masr-om-el-donya.png",
-                    "https://i.postimg.cc/9w5nXykd/4th-model-pic-for-maleket-3omry-masr-om-el-donya.png"
-                ]
-            },
-            {
-                "id": 9,
-                "name": "Radio 3ala El Ba7r Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/JyVhFKRM/radyo-3ala-el-ba7r-Hoodieimage.png",
-                "models": [
-                    "https://i.postimg.cc/m1f5Z7nh/1st-model-pic-for-radio-3ala-el-ba7r-7aflet-share3.png",
-                    "https://i.postimg.cc/n9bPVqWL/2nd-model-pic-for-radio-3ala-el-ba7r.png",
-                    "https://i.postimg.cc/xNvFXcrx/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
-                ]
-            },
-            {
-                "id": 10,
-                "name": "Rewayet El 3omr Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/Ny60vT0f/Rewayet-El-3omr-Hoodie.png",
-                "models": [
-                    "https://i.postimg.cc/06GPDdgR/1st-model-pic-for-rwayet-el-3omr.png",
-                    "https://i.postimg.cc/RJ5DCwYv/2nd-model-pic-for-rwayet-el-3omr.png",
-                    "https://i.postimg.cc/1VhjRDd9/3rd-model-pic-for-rwayet-el-3omr.png",
-                    "https://i.postimg.cc/YLKs2QPr/4th-model-pic-for-rwayet-el-3omr.png"
-                ]
-            },
-            {
-                "id": 11,
-                "name": "Sou2 El 8alaba Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/CZGKpDK1/sou2-el-8alaaba-Hoodie.png",
-                "models": [
-                    "https://i.postimg.cc/RJ7bWNrg/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
-                    "https://i.postimg.cc/wR8GxDrg/2nd-model-pic-for-sou2-el-8alaba.png",
-                    "https://i.postimg.cc/Zv8DWCkD/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
-                ]
-            },
-            {
-                "id": 12,
-                "name": "Yomak 3asal Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/2bCSk6qn/yomak-3asal-hoodie.png",
-                "models": [
-                    "https://i.postimg.cc/RJ7bWNrg/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
-                    "https://i.postimg.cc/ft0Ph88W/2nd-model-pic-for-yomak-3asal.png",
-                    "https://i.postimg.cc/Zv8DWCkD/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
-                ]
-            },
-            {
-                "id": 13,
-                "name": "Zkrayaat El Syf Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/R350YGvz/zkrayaat-el-syf-Hoodie.png",
-                "models": [
-                    "https://i.postimg.cc/ctyb1fz8/first-model-pic-for-zkrayat-el-syf.png",
-                    "https://i.postimg.cc/305cr2q0/2ns-model-pic-for-zkrayat-el-syf.png",
-                    "https://i.postimg.cc/Tp2Lw1D3/3rd-model-pic-for-zkrayat-el-syf.png"
-                ]
-            },
-            {
-                "id": 14,
-                "name": "El Sfyncs Hoodie",
-                "price": 950,
-                "rating": 0,
-                "reviews": 0,
-                "category": "hoodies",
-                "img": "https://i.postimg.cc/c6RwCPkj/el-sfyncs-hoodie.png",
-                "models": [
-                    "https://i.postimg.cc/rRXPy5Hx/1st-model-pic-for-el-sfyncs-hall-of-fame.png",
-                    "https://i.postimg.cc/k6tHdTTg/2nd-model-pic-for-el-sfyncs.png",
-                    "https://i.postimg.cc/fSnrWYPX/3rd-model-pic-for-el-sfyncs-hall-of-fame.png"
-                ]
-            },
-            {
-                "id": 15,
-                "name": "Baggy Basic Sweat Pants — Black",
-                "price": 900,
-                "rating": 0,
-                "reviews": 0,
-                "category": "pants",
-                "img": "https://i.postimg.cc/xXbCgBDK/Baggy-Basic-Sweat-Pants-Black.png",
-                "models": [
-                    "https://i.postimg.cc/tZVcHBBp/1st-model-pic-for-Baggy-Basic-Sweat-Pants-Black.png",
-                    "https://i.postimg.cc/G8sf1XXn/2nd-model-pic-for-Baggy-Basic-Sweat-Pants-Black.png",
-                    "https://i.postimg.cc/1nNdZvvP/3rd-model-pic-for-Baggy-Basic-Sweat-Pants-Black.png"
-                ]
-            },
-            {
-                "id": 16,
-                "name": "Baggy Basic Sweat Pants — Pink",
-                "price": 900,
-                "rating": 0,
-                "reviews": 0,
-                "category": "pants",
-                "img": "https://i.postimg.cc/ZWyRjXtF/Baggy-Basic-Sweat-Pants-Pink.png",
-                "models": [
-                    "https://i.postimg.cc/mzFnGmmG/1st-model-pic-for-Baggy-Basic-Sweat-Pants-Pink.png",
-                    "https://i.postimg.cc/tZVcHB2L/2nd-model-pic-for-Baggy-Basic-Sweat-Pants-Pink.png"
-                ]
-            },
-            {
-                "id": 17,
-                "name": "Baggy Burgundy Stripe Pants",
-                "price": 900,
-                "rating": 0,
-                "reviews": 0,
-                "category": "pants",
-                "img": "https://i.postimg.cc/v46BXCF1/Baggy-Burgundy-Stripe-Pants.png",
-                "models": [
-                    "https://i.postimg.cc/bD25jm3V/1st-model-pic-for-Baggy-Burgundy-Stripe-Pants.png",
-                    "https://i.postimg.cc/5YFrMsnG/2nd-model-pic-for-Baggy-Burgundy-Stripe-Pants.png",
-                    "https://i.postimg.cc/sQZLRTwL/4th-model-pic-for-Baggy-Burgundy-Stripe-Pants.png"
-                ]
-            },
-            {
-                "id": 18,
-                "name": "Baggy Ice Blue Wide Pants",
-                "price": 900,
-                "rating": 0,
-                "reviews": 0,
-                "category": "pants",
-                "img": "https://i.postimg.cc/GHftFdN2/Baggy-Ice-Blue-Wide-Pants.png",
-                "models": [
-                    "https://i.postimg.cc/8FYY32By/1st-model-pic-for-Baggy-Ice-Blue-Wide-Pants.png",
-                    "https://i.postimg.cc/v1KKjJLq/2nd-model-pic-for-Baggy-Ice-Blue-Wide-Pants.png",
-                    "https://i.postimg.cc/d7ffXbm5/3rd-model-pic-for-Baggy-Ice-Blue-Wide-Pants.png"
-                ]
-            },
-            {
-                "id": 19,
-                "name": "Baggy Wave Panel Track Pants — Red",
-                "price": 900,
-                "rating": 0,
-                "reviews": 0,
-                "category": "pants",
-                "img": "https://i.postimg.cc/rKHs1MbF/Baggy-Wave-Panel-Track-Pants-Redimage.png",
-                "models": [
-                    "https://i.postimg.cc/qtFFYPXD/1st-model-pic-for-Baggy-Wave-Panel-Track-Pants-Redimage.png",
-                    "https://i.postimg.cc/wysrdw0Q/2nd-model-pic-for-Baggy-Wave-Panel-Track-Pants-Redimage.png",
-                    "https://i.postimg.cc/WDyyKB6y/3rd-model-pic-for-Baggy-Wave-Panel-Track-Pants-Redimage.png"
-                ]
-            },
-            {
-                "id": 20,
-                "name": "Baggy Wave Panel Track Pants — Black",
-                "price": 900,
-                "rating": 0,
-                "reviews": 0,
-                "category": "pants",
-                "img": "https://i.postimg.cc/GTK1TMG9/Baggy-Wave-Panel-Track-Pants-Black.png",
-                "models": [
-                    "https://i.postimg.cc/VrbhcKDF/1st-model-pic-for-Baggy-Wave-Panel-Track-Pants-Black.png",
-                    "https://i.postimg.cc/Pp87kS2S/2nd-model-pic-for-Baggy-Wave-Panel-Track-Pants-Black.png",
-                    "https://i.postimg.cc/2bBtf02F/3rd-model-pic-for-Baggy-Wave-Panel-Track-Pants-Black.png",
-                    "https://i.postimg.cc/R6nYzgXX/4th-model-pic-for-Baggy-Wave-Panel-Track-Pants-Black.png"
-                ]
-            }
+        const products = [
+            { id: 1, name: "Hall of Fame Hoodie", price: 950, rating: 4.8, reviews: 124, category: "graphic", badge: "", img: "https://i.postimg.cc/zfQSvnr3/Add-a-subheading-(23).png", images: ["https://i.postimg.cc/zfQSvnr3/Add-a-subheading-(23).png", "https://i.postimg.cc/HLFXddwF/64ef9c52-e4c3-4c6a-9995-56292c565a91.jpg", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 2, name: "zkrayaat el syf Hoodie", price: 950, rating: 4.6, reviews: 89, category: "graphic", badge: "", img: "https://i.postimg.cc/qMDwwZnv/Add-a-subheading-(18).png", images: ["https://i.postimg.cc/qMDwwZnv/Add-a-subheading-(18).png", "https://i.postimg.cc/0jnx7Tyv/3d66b169-a2f9-4907-a4f8-946e1bb0175b.png", "https://i.postimg.cc/v8rmQjbT/a1692161-00c9-4227-b043-80bba6e341bf.png"] },
+            { id: 3, name: "2awraka wa2fa Hoodie", price: 950, rating: 4.9, reviews: 201, category: "graphic", badge: "new", img: "https://i.postimg.cc/C1mt9JKw/Add-a-subheading-10.png", images: ["https://i.postimg.cc/C1mt9JKw/Add-a-subheading-10.png", "https://i.postimg.cc/kXxtsyXQ/d3490dcb-3ee5-4eb7-bcbd-2954dc14e634.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 4, name: "kayro el 2adyma Hoodie", price: 950, rating: 4.3, reviews: 45, category: "graphic", badge: "hot", img: "https://i.postimg.cc/BbK1zHWb/Add-a-subheading-(22).png", images: ["https://i.postimg.cc/BbK1zHWb/Add-a-subheading-(22).png", "https://i.postimg.cc/1tgBrvH6/5a1b0327-58bd-4a59-9aec-84861cdf617a.jpg", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 5, name: "2om kalthoum Hoodie", price: 950, rating: 4.7, reviews: 155, category: "graphic", badge: "bestseller", img: "https://i.postimg.cc/XJnH4NNX/Add-a-subheading-(21).png", images: ["https://i.postimg.cc/XJnH4NNX/Add-a-subheading-(21).png", "https://i.postimg.cc/Pr0SNQrT/3421f318-84be-4d1f-bbb8-96efda5aca6d.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 6, name: "Malekt 3omry Hoodie", price: 950, rating: 4.2, reviews: 32, category: "graphic", badge: "", img: "https://i.postimg.cc/500V5LHd/Add-a-subheading-7.png", images: ["https://i.postimg.cc/500V5LHd/Add-a-subheading-7.png", "https://i.postimg.cc/TY8DnsGf/72aacaa5-fb81-4787-89de-a68acc106d15.png", "https://i.postimg.cc/Dyqb6cys/c8018f7d-4427-417d-8d05-f478eb566d4d.png"] },
+            { id: 7, name: "masr om el donya Hoodie", price: 950, rating: 4.5, reviews: 78, category: "graphic", badge: "", img: "https://i.postimg.cc/3wmp8QSr/Add-a-subheading-6.png", images: ["https://i.postimg.cc/3wmp8QSr/Add-a-subheading-6.png", "https://i.postimg.cc/dt8T69tt/ac70b116-a99e-499e-8f04-4b6a7b731b90.png", "https://i.postimg.cc/Dyqb6cys/c8018f7d-4427-417d-8d05-f478eb566d4d.png"] }, 
+            { id: 8, name: "radyo 3ala el ba7r Hoodie", price: 950, rating: 4.8, reviews: 110, category: "graphic", badge: "", img: "https://i.postimg.cc/05zq45b6/Add-a-subheading-2.png", images: ["https://i.postimg.cc/05zq45b6/Add-a-subheading-2.png", "https://i.postimg.cc/WbRk0yj1/36780b8f-a409-429b-bd8e-81fbe038f1df.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 9, name: "7aflet share3 Hoodie", price: 980, rating: 5.0, reviews: 312, category: "graphic", badge: "bestseller", img: "https://i.postimg.cc/MHQNpTQb/Add-a-subheading-3.png", images: ["https://i.postimg.cc/MHQNpTQb/Add-a-subheading-3.png", "https://i.postimg.cc/tChVkzCn/b24f365d-e347-4037-9d29-28c876367891.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 10, name: "sou2 el 8alaaba Hoodie", price: 950, rating: 4.6, reviews: 65, category: "graphic", badge: "", img: "https://i.postimg.cc/8zH35xjW/Add-a-subheading-4.png", images: ["https://i.postimg.cc/8zH35xjW/Add-a-subheading-4.png", "https://i.postimg.cc/65dGch5y/b16c4593-0428-4b9b-970b-6a1517b51a6b.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 11, name: "2aa5r malek Hoodie", price: 950, rating: 4.4, reviews: 29, category: "graphic", badge: "", img: "https://i.postimg.cc/s2HNPSP7/Add-a-subheading-5.png", images: ["https://i.postimg.cc/s2HNPSP7/Add-a-subheading-5.png", "https://i.postimg.cc/dVwZxTLR/mawlah65731.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 12, name: "Rewayet El 3omr Hoodie", price: 950, rating: 4.9, reviews: 140, category: "graphic", badge: "new", img: "https://i.postimg.cc/ZKC1zyjb/Untitled-design.png", images: ["https://i.postimg.cc/ZKC1zyjb/Untitled-design.png", "https://i.postimg.cc/TY8DnsG2/4551de3d-1a9a-4c23-a899-95defb9539b1.png", "https://i.postimg.cc/CLjf74L1/aeb4b7f9-50ce-46d5-b30b-ffd982fe51a9.png"] },
+            { id: 13, name: "el sfyncs Hoodie", price: 950, rating: 4.9, reviews: 140, category: "graphic", badge: "hot", img: "https://i.postimg.cc/qB56GJP9/Add-a-subheading-(16).png", images: ["https://i.postimg.cc/qB56GJP9/Add-a-subheading-(16).png", "https://i.postimg.cc/76XsRG3f/098736d5-5247-42e3-b42d-7711db20f58e.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 15, name: "8azl banaat Hoodie", price: 950, rating: 4.9, reviews: 256, category: "graphic", badge: "new", img: "https://i.postimg.cc/jC0pqbGM/Untitled-design-(7).jpg", images: ["https://i.postimg.cc/jC0pqbGM/Untitled-design-(7).jpg", "https://i.postimg.cc/02pJnC2x/8878018f-3dce-4b58-a7b5-2cdfb6f9d304.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 16, name: "yomak 3asal Hoodie", price: 950, rating: 4.7, reviews: 416, category: "graphic", badge: "", img: "https://i.postimg.cc/MX2CZShs/Untitled-design-(6).jpg", images: ["https://i.postimg.cc/MX2CZShs/Untitled-design-(6).jpg", "https://i.postimg.cc/65dGch57/b351fe37-0ffb-4cf7-b62b-02bdae7a1fde.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 18, name: "Basic H Core — Black", price: 900, rating: 4.0, reviews: 88, category: "basic", badge: "", img: "https://i.postimg.cc/jjkWqJMt/Add-a-subheading-1.png", images: ["https://i.postimg.cc/jjkWqJMt/Add-a-subheading-1.png", "https://i.postimg.cc/c4Q8hc4m/f5753ec9-1d18-4ae1-a9e7-e1b48be5e079.png", "https://i.postimg.cc/wTKmDrHY/70b52cc0-abeb-4ee7-9100-0369e4ad755f.png"] },
+            { id: 19, name: "Basic H Core — Grey", price: 900, rating: 4.4, reviews: 88, category: "basic", badge: "", img: "https://i.postimg.cc/3rGy7NpV/663e9920-b6b9-4d91-a767-09e60a6b1acd-cleanup.png", images: ["https://i.postimg.cc/3rGy7NpV/663e9920-b6b9-4d91-a767-09e60a6b1acd-cleanup.png", "https://i.postimg.cc/xTrzLZQF/51e9c1e6-18b7-4755-a37a-2471a3f0ce3a.png", "https://i.postimg.cc/5NwFgmNg/koozee-7k4ttkazyk7h7rrz.png"] },
+            { id: 20, name: "Basic H Core — Pink", price: 900, rating: 4.6, reviews: 88, category: "basic", badge: "", img: "https://i.postimg.cc/d0D1fVwf/f64904bd-8528-4978-ab56-e81fdb0d52b8-Photoroom.png", images: ["https://i.postimg.cc/d0D1fVwf/f64904bd-8528-4978-ab56-e81fdb0d52b8-Photoroom.png", "https://i.postimg.cc/wTKmDrzG/56a9ad77-941c-41a6-9361-25296a81b73c.png", "https://i.postimg.cc/G3TD8CWW/4edb013c-ed27-4a22-a7da-a46417c4f722.png"] },
+            { id: 21, name: "Basic H Core — Brown", price: 900, rating: 4.6, reviews: 118, category: "basic", badge: "", img: "https://i.postimg.cc/kGPgDNK3/31b86ef0-140e-47c7-85bd-9be725e3a658-Photoroom.png", images: ["https://i.postimg.cc/kGPgDNK3/31b86ef0-140e-47c7-85bd-9be725e3a658-Photoroom.png", "https://i.postimg.cc/9F37ykVz/141078d7-5ed4-4fc5-ad04-d19fb17c614b.png", "https://i.postimg.cc/65dGch5G/be9c9281-2516-4135-838a-ba299e914cbb.png"] },
+            { id: 22, name: "Basic H Core — White", price: 900, rating: 4.1, reviews: 116, category: "basic", badge: "", img: "https://i.postimg.cc/dtv0YBJG/efebf771-41d0-46da-94d9-b2d7b409ff2d-Photoroom.png", images: ["https://i.postimg.cc/dtv0YBJG/efebf771-41d0-46da-94d9-b2d7b409ff2d-Photoroom.png"] },
+            { id: 23, name: "Basic H Core — Parchment", price: 900, rating: 4.9, reviews: 116, category: "basic", badge: "", img: "https://i.postimg.cc/1t7wnjM6/f280669e-3ee5-4a09-b482-77686d9737fd.jpg", images: ["https://i.postimg.cc/1t7wnjM6/f280669e-3ee5-4a09-b482-77686d9737fd.jpg", "https://i.postimg.cc/3r0G4TsP/3e5e4e98-97a6-402d-bf36-e7ba3d59dd35.png", "https://i.postimg.cc/sDFh5LzL/64e2594b-285b-473b-840d-d11d8dbdcd36.png"] },
+            { id: 24, name: "Basic H Core — Sage Green", price: 900, rating: 5.0, reviews: 116, category: "basic", badge: "", img: "https://i.postimg.cc/fbWT1jQP/505271d6-08b6-4ee7-b794-39724af608fc.jpg", images: ["https://i.postimg.cc/fbWT1jQP/505271d6-08b6-4ee7-b794-39724af608fc.jpg", "https://i.postimg.cc/vHRV5KyX/12baf63e-812b-4e3f-aee4-2069def34c1e.png", "https://i.postimg.cc/GhksKjhJ/d9232002-5f59-4938-ab4b-dd9c61e16dce.png"] },
+            { id: 25, name: "Basic H Core — Tand", price: 900, rating: 5.0, reviews: 116, category: "basic", badge: "", img: "https://i.postimg.cc/hjYQP7P5/3d48799a-a54f-4dfd-8222-bd11ae69ffa9.jpg", images: ["https://i.postimg.cc/hjYQP7P5/3d48799a-a54f-4dfd-8222-bd11ae69ffa9.jpg", "https://i.postimg.cc/zXmgTQN2/22bce723-3a8b-435d-9942-c93c1b5b872a.png", "https://i.postimg.cc/TYrW0cYn/Capture.png"] },
+            { id: 101, name: "Baggy Basic SweatPants — Black", price: 750, rating: 4.8, reviews: 124, category: "sweat", badge: "", img: "https://i.postimg.cc/gj6JQx51/Add-a-subheading-(13).png", images: ["https://i.postimg.cc/gj6JQx51/Add-a-subheading-(13).png", "https://i.postimg.cc/cC6YH1zc/Add-a-subheading-(14).png", "https://i.postimg.cc/GmL0TpYM/3a4c483f-2a1e-4117-9a4c-66777093720d.jpg", "https://i.postimg.cc/VvWGzj7f/f9129f24-94f8-4168-a1a0-ea434979fa61.png"] },
+            { id: 102, name: "Baggy Wave Panel Track Pants — Red", price: 750, rating: 4.6, reviews: 89, category: "track", badge: "", img: "https://i.postimg.cc/Fz1cRF6n/Add-a-subheading.jpg", images: ["https://i.postimg.cc/Fz1cRF6n/Add-a-subheading.jpg", "https://i.postimg.cc/4xfCH3tW/0bb14c8c-c7de-4048-b82d-41fd0a6171a5.jpg", "https://i.postimg.cc/fRNHJqGH/39ae2b54-9b84-4280-bda7-daa7cb663885.png"] },
+            { id: 103, name: "Baggy Burgundy Stripe Pants", price: 750, rating: 4.9, reviews: 201, category: "sweat", badge: "new", img: "https://i.postimg.cc/h4J1cpqD/Add-a-subheading-(15).png", images: ["https://i.postimg.cc/h4J1cpqD/Add-a-subheading-(15).png", "https://i.postimg.cc/BbtD6Zzz/Add-a-subheading-(16).png", "https://i.postimg.cc/QxqwDrPN/4018ed64-6f97-42fb-83da-f08e398551ed.jpg", "https://i.postimg.cc/DwvV4zsN/0fe0c354-067e-4c0e-9d99-b55beae41e81.png"] },
+            { id: 104, name: "Baggy Ice Blue Wide Pants", price: 750, rating: 4.7, reviews: 155, category: "track", badge: "bestseller", img: "https://i.postimg.cc/3NWpRrq9/Add-a-subheading-(8).png", images: ["https://i.postimg.cc/3NWpRrq9/Add-a-subheading-(8).png", "https://i.postimg.cc/MGWnHKMB/Add-a-subheading-(9).png", "https://i.postimg.cc/Njsh20TP/3ab5e354-6b8e-4582-ade5-c31f92a62b40.jpg", "https://i.postimg.cc/FzVWhjPh/df706910-5e5c-4520-aebc-9a9b2afb10a8.png"] }
         ];
 
-        // Assign categories and badges dynamically
-        const products = rawProducts.map(p => {
-            let category = p.category;
-            let badge = "";
-            return { ...p, category, badge };
-        });
-
-        let currentFilter = 'all';
-        let currentSort = 'featured';
-        let selectedUpgradePlan = '';
-
-        function getStars(rating) {
-            let r = Math.round(rating);
-            return '★'.repeat(r) + '☆'.repeat(5 - r);
+        const saleDiscounts = {
+            "hall of fame hoodie": 10,
+            "8azl banat hoodie": 20,
+            "8azl banaat hoodie": 20,
+            "yomak 3asal hoodie": 15,
+            "2om kalthoum hoodie": 25,
+            "7aflet share3 hoodie": 20,
+            "basic h core — black": 10,
+            "baggy wave panel track pants — red": 10,
+            "baggy burgundy stripe pants": 15,
+            "baggy ice blue wide pants": 25
+        };
+        function isBlackFridayWeek(date = new Date()) {
+            const year = date.getFullYear();
+            const novemberFirst = new Date(year, 10, 1);
+            const firstFridayOffset = (5 - novemberFirst.getDay() + 7) % 7;
+            const blackFriday = new Date(year, 10, 1 + firstFridayOffset + 21);
+            const weekStart = new Date(blackFriday);
+            weekStart.setDate(blackFriday.getDate() - 4);
+            weekStart.setHours(0, 0, 0, 0);
+            const weekEnd = new Date(weekStart);
+            weekEnd.setDate(weekStart.getDate() + 7);
+            return date >= weekStart && date < weekEnd;
         }
+
+        const blackFridaySaleActive = isBlackFridayWeek();
+        const bfAnnouncement = document.querySelector('.bf-announcement');
+        if (bfAnnouncement) {
+            bfAnnouncement.style.display = blackFridaySaleActive ? '' : 'none';
+        }
+
+        function applySalePricing(items) {
+            items.forEach(product => {
+                const discount = saleDiscounts[product.name.toLowerCase()];
+                product.originalPrice = product.price;
+                if (blackFridaySaleActive && discount) {
+                    product.discountPercent = discount;
+                    product.price = Math.round(product.originalPrice * (1 - discount / 100));
+                } else {
+                    product.discountPercent = null;
+                    product.price = product.originalPrice;
+                }
+            });
+        }
+        applySalePricing(products);
+
+        function getStars(rating) { let r = Math.round(rating); return '★'.repeat(r) + '☆'.repeat(5 - r); }
+        let currentFilter = 'all'; let currentSort = 'featured';
 
         function renderProducts() {
             let filtered = [...products];
-
-            // Filter
-            if (currentFilter === 'best') {
-                filtered = filtered.filter(p => p.badge === 'bestseller');
-            } else if (currentFilter !== 'all') {
-                filtered = filtered.filter(p => p.category === currentFilter);
-            }
-
-            // Sort
-            if (currentSort === 'price-asc') {
-                filtered.sort((a, b) => a.price - b.price);
-            } else if (currentSort === 'price-desc') {
-                filtered.sort((a, b) => b.price - a.price);
-            } else if (currentSort === 'rating') {
-                filtered.sort((a, b) => b.rating - a.rating);
-            }
+            if (currentFilter === 'best') { filtered = filtered.filter(p => p.badge === 'bestseller'); } 
+            else if (currentFilter !== 'all') { filtered = filtered.filter(p => p.category === currentFilter); }
+            if (currentSort === 'price-asc') { filtered.sort((a, b) => a.price - b.price); } 
+            else if (currentSort === 'price-desc') { filtered.sort((a, b) => b.price - a.price); } 
+            else if (currentSort === 'rating') { filtered.sort((a, b) => b.rating - a.rating); }
 
             const grid = document.getElementById('shop-grid');
-            const countEl = document.getElementById('product-count');
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<p style="text-align: center; padding: 4rem 0; color: var(--text-muted); grid-column: 1 / -1;">No products found in this category.</p>`;
-                countEl.innerText = '0 products';
-                return;
-            }
-
-            countEl.innerText = `${filtered.length} product${filtered.length > 1 ? 's' : ''}`;
+            document.getElementById('product-count').innerText = `${filtered.length} product${filtered.length > 1 ? 's' : ''}`;
             
-            grid.innerHTML = filtered.map(p => `
-                <div class="product-card" onclick="quickAdd(${p.id})">
+            const sidebar = grid.querySelector('.sidebar');
+            grid.innerHTML = '';
+            if (sidebar) grid.appendChild(sidebar);
+            grid.insertAdjacentHTML('beforeend', filtered.map(p => `
+                <div class="product-card" onclick="viewProduct(${p.id})">
                     <div class="product-img-wrapper">
                         <div class="product-badges">
                             ${p.badge === 'new' ? '<span class="badge new">New</span>' : ''}
-                            ${p.badge === 'sale' ? '<span class="badge sale">Sale</span>' : ''}
                             ${p.badge === 'bestseller' ? '<span class="badge bestseller">Bestseller</span>' : ''}
+                            ${p.badge === 'hot' ? '<span class="badge hot">Hot</span>' : ''}
+                                ${p.discountPercent ? `<span class="badge sale">-${p.discountPercent}% OFF</span>` : ''}
                         </div>
                         <img src="${p.img}" alt="${p.name}">
-                        <button class="quick-add" onclick="event.stopPropagation(); quickAdd(${p.id});">+ Quick Add</button>
+                        <button class="quick-add" onclick="event.stopPropagation(); viewProduct(${p.id});">QUICK VIEW</button>
                     </div>
                     <div class="product-info">
-                        <div class="model-thumbnails" aria-label="Model photos">${(p.models || []).map((src, index) => `<img src="${src}" alt="${p.name} model ${index + 1}" loading="lazy">`).join("")}</div>
+                        <div class="star-rating">${getStars(p.rating)} <span>(${p.reviews})</span></div>
+                        <p class="brand-name">THE EGYPTIAN KING</p>
                         <h3 class="product-title">${p.name}</h3>
-                        <p class="product-price">E£${p.price}.00 EGP</p>
+                        <p class="product-price">${p.discountPercent ? `<span class="old-price">E£${p.originalPrice}.00</span><span class="sale-price">E£${p.price}.00 EGP</span>` : `E£${p.price}.00 EGP`}</p>
                     </div>
                 </div>
-            `).join('');
+            `).join(''));
         }
 
-        function filterProducts(category) {
-            currentFilter = category;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.filter === category);
-            });
-            renderProducts();
-        }
-
-        function sortProducts(method) {
-            currentSort = method;
-            renderProducts();
-        }
-
-        function quickAdd(id) {
-            const product = products.find(p => p.id === id);
-            const activeSizeBtn = document.querySelector('.size-btn.active');
-            const selectedSize = activeSizeBtn ? activeSizeBtn.innerText : 'One Size';
-
-            let cart = JSON.parse(localStorage.getItem('kingCart')) || [];
-            const existing = cart.find(item => item.id === id && item.size === selectedSize);
-            if (existing) { existing.qty = (existing.qty || 1) + 1; } 
-            else { cart.push({ ...product, qty: 1, size: selectedSize }); }
-            
-            localStorage.setItem('kingCart', JSON.stringify(cart));
-            updateCartCount();
-            
-            // --- ANALYTICS & PIXEL TRACKING ---
-            if (typeof fbq !== 'undefined') fbq('track', 'AddToCart', { value: product.price, currency: 'USD' });
-            if (typeof gtag !== 'undefined') gtag('event', 'add_to_cart', { items: [{ id: product.id, name: product.name, price: product.price }] });
-
-            showToast(`${product.name} (Size: ${selectedSize}) added to bag!`);
-            
-            // Sync to Firebase if logged in
-            if (typeof saveCartToBackend === 'function') saveCartToBackend();
-        }
-
-        function updateCartCount() {
-            const cart = JSON.parse(localStorage.getItem('kingCart')) || [];
-            const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-            const navCount = document.getElementById('nav-cart-count');
-            if (navCount) navCount.innerText = count;
-        }
-
-        // ===== Scroll Effects =====
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('main-header');
-            const backTop = document.getElementById('back-to-top');
-            if (window.scrollY > 50) header.classList.add('scrolled');
-            else header.classList.remove('scrolled');
-            if (window.scrollY > 600) backTop.classList.add('visible');
-            else backTop.classList.remove('visible');
-        });
-
-        // Size buttons interaction
-        document.querySelectorAll('.size-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            });
-        });
-
-        // ===== Membership Plan Logic =====
-        function checkUserPlan() {
-            if (typeof firebase === 'undefined' || !firebase.auth) {
-                updatePlanUI('Basic');
-                return;
-            }
-
-            firebase.auth().onAuthStateChanged(user => {
-                if (user) {
-                    firebase.firestore().collection('users').doc(user.uid).get().then(doc => {
-                        if (doc.exists) {
-                            const currentPlan = doc.data().subscriptionTier || 'Basic';
-                            updatePlanUI(currentPlan);
-                        } else {
-                            updatePlanUI('Basic');
-                        }
-                    });
-                } else {
-                    updatePlanUI('Basic'); // Logged out users see Basic as active
-                }
-            });
-        }
-
-        function updatePlanUI(plan) {
-            const plans = ['basic', 'standard', 'premium'];
-            plans.forEach(p => {
-                const card = document.getElementById(`card-${p}`);
-                if (!card) return;
-                
-                card.classList.remove('active-plan');
-                const btn = card.querySelector('button');
-                
-                if (p.toLowerCase() === plan.toLowerCase()) {
-                    card.classList.add('active-plan');
-                    btn.className = 'btn-plan btn-current';
-                    btn.innerText = 'Current Plan';
-                    btn.onclick = null;
-                } else {
-                    const planName = p.charAt(0).toUpperCase() + p.slice(1);
-                    btn.className = 'btn-plan btn-upgrade';
-                    btn.innerText = `Upgrade to ${planName}`;
-                    btn.onclick = () => upgradePlan(planName);
-                }
-            });
-        }
-
-        function upgradePlan(planName) {
-            if (planName === 'Basic') return; // Can't "upgrade" to basic
-
-            selectedUpgradePlan = planName;
-            let egpPrice = planName === 'Standard' ? 150 : 300;
-            let usdPrice = (egpPrice / 50).toFixed(2); // Convert EGP to USD for PayPal
-
-            // Update modal text
-            document.getElementById('upgrade-plan-name').innerText = planName;
-            document.getElementById('upgrade-plan-price').innerText = `${egpPrice} EGP / month (~$${usdPrice})`;
-            
-            // Open the popup instantly
-            document.getElementById('upgrade-overlay').classList.add('active');
-            
-            const user = typeof firebase !== 'undefined' && firebase.auth ? firebase.auth().currentUser : null;
-            const container = document.getElementById('upgrade-paypal-btn');
-            container.innerHTML = ''; // Clear old buttons
-
-            if (!user) {
-                // If not logged in, show login prompt inside the popup
-                container.innerHTML = `
-                    <div style="text-align: center; padding: 2rem 0;">
-                        <p style="color: #0a0a0a; font-weight: 700; margin-bottom: 1.5rem; font-size: 0.9rem;">Please login to your Egyptian King account to activate your membership.</p>
-                        <button onclick="window.location.href='login.html'" style="width: 100%; padding: 1rem; background: #0a0a0a; color: #fff; border: none; border-radius: 2px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer;">Login / Sign Up</button>
-                    </div>
-                `;
-            } else {
-                // If logged in, render PayPal buttons
-                renderUpgradePayPal(usdPrice);
+        function viewProduct(id) {
+            const p = products.find(prod => prod.id === id);
+            if (p) {
+                localStorage.setItem('viewingProduct', JSON.stringify(p));
+                window.location.href = 'product.html';
             }
         }
 
-        function closeUpgradeModal() {
-            document.getElementById('upgrade-overlay').classList.remove('active');
-        }
-
-        function renderUpgradePayPal(usdPrice) {
-            const container = document.getElementById('upgrade-paypal-btn');
-            container.innerHTML = ''; // Clear old buttons
-            
-            if (window.paypal) {
-                // 1. Debit/Credit Card Button
-                paypal.Buttons({
-                    fundingSource: paypal.FUNDING.CARD,
-                    style: { layout: 'vertical', color: 'black', shape: 'rect', label: 'pay' },
-                    createOrder: function(data, actions) {
-                        return actions.order.create({ 
-                            purchase_units: [{ 
-                                amount: { value: usdPrice, currency: 'USD' }, 
-                                description: `${selectedUpgradePlan} Membership (Monthly)` 
-                            }] 
-                        });
-                    },
-                    onApprove: function(data, actions) {
-                        return actions.order.capture().then(function(details) {
-                            confirmUpgradeFirebase(selectedUpgradePlan);
-                        });
-                    },
-                    onError: function(err) {
-                        showToast("Card payment failed or cancelled.");
-                    }
-                }).render(container).catch(err => console.error("PayPal Card Render Error:", err));
-
-                // 2. PayPal Button
-                paypal.Buttons({
-                    fundingSource: paypal.FUNDING.PAYPAL,
-                    style: { layout: 'vertical', color: 'gold', shape: 'rect' },
-                    createOrder: function(data, actions) {
-                        return actions.order.create({ 
-                            purchase_units: [{ 
-                                amount: { value: usdPrice, currency: 'USD' }, 
-                                description: `${selectedUpgradePlan} Membership (Monthly)` 
-                            }] 
-                        });
-                    },
-                    onApprove: function(data, actions) {
-                        return actions.order.capture().then(function(details) {
-                            confirmUpgradeFirebase(selectedUpgradePlan);
-                        });
-                    },
-                    onError: function(err) {
-                        showToast("PayPal payment failed or cancelled.");
-                    }
-                }).render(container).catch(err => console.error("PayPal Button Render Error:", err));
-
-            } else {
-                container.innerHTML = '<p style="color:red; text-align:center;">Payment system failed to load. Please refresh the page.</p>';
-            }
-        }
-
-        function confirmUpgradeFirebase(planName) {
-            const user = firebase.auth().currentUser;
-            firebase.firestore().collection('users').doc(user.uid).set({
-                subscriptionTier: planName
-            }, { merge: true }).then(() => {
-                showToast(`Successfully upgraded to ${planName}! 👑`);
-                updatePlanUI(planName);
-                applyMembershipDiscount(planName);
-                closeUpgradeModal();
-            }).catch(err => {
-                showToast("Error upgrading plan.");
-                closeUpgradeModal();
-            });
-        }
-
-        function applyMembershipDiscount(planName) {
-            let cart = JSON.parse(localStorage.getItem('kingCart')) || [];
-            if (cart.length === 0) return;
-            
-            cart.forEach(item => {
-                let basePrice = item.originalPrice || item.price; 
-                if (planName === 'Standard') item.price = Math.round(basePrice * 0.9); // 10% off
-                if (planName === 'Premium') item.price = Math.round(basePrice * 0.8); // 20% off
-            });
-            
-            localStorage.setItem('kingCart', JSON.stringify(cart));
-            updateCartCount();
-        }
-
-        // Run on load
-        window.addEventListener('DOMContentLoaded', () => {
-            renderProducts();
-            updateCartCount();
-            checkUserPlan();
-        });
+        function filterProducts(category) { currentFilter = category; document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === category)); renderProducts(); }
+        function sortProducts(method) { currentSort = method; renderProducts(); }
+        function updateCartCount() { const cart = JSON.parse(localStorage.getItem('kingCart')) || []; document.getElementById('nav-cart-count').innerText = cart.reduce((sum, item) => sum + (item.qty || 1), 0); }
+        window.addEventListener('scroll', () => { const header = document.getElementById('main-header'); const backTop = document.getElementById('back-to-top'); if (window.scrollY > 50) header.classList.add('scrolled'); else header.classList.remove('scrolled'); if (window.scrollY > 600) backTop.classList.add('visible'); else backTop.classList.remove('visible'); });
+        document.querySelectorAll('.size-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }); });
+        window.addEventListener('DOMContentLoaded', () => { renderProducts(); updateCartCount(); });
     </script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    <script src="auth.js"></script>
+<script src="newsletter.js"></script>
+    <script src="events.js?v=1"></script>
+
+<script>(function(){const header=document.querySelector('body>header');if(!header)return;const update=()=>header.classList.toggle('scrolled',window.scrollY>50);update();window.addEventListener('scroll',update,{passive:true});})();</script>
+<script>(function(){const h=document.querySelector("body>header");if(!h)return;const spacer=document.createElement("div");spacer.setAttribute("aria-hidden","true");spacer.style.height=h.getBoundingClientRect().height+"px";spacer.style.pointerEvents="none";h.parentNode.insertBefore(spacer,h);let start=spacer.getBoundingClientRect().top+window.scrollY;const update=()=>{const active=window.scrollY>=start;h.classList.toggle("tek-fixed-visible",active);h.classList.toggle("scrolled",active&&window.scrollY>start+50)};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",()=>{start=spacer.getBoundingClientRect().top+window.scrollY;spacer.style.height=h.getBoundingClientRect().height+"px";update()},{passive:true})})();</script>
 </body>
 </html>
