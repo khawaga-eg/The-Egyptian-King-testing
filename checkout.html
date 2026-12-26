@@ -37,7 +37,7 @@ fbq('track', 'PageView');
 <script src="https://www.paypal.com/sdk/js?client-id=BAAgKA8H86lAKZg1vOkx1EnhPnRcbelVZKjmQnxn3GpjUAJJDR07dJWGbfeCIvIpwMkgukTtRZqIxkIocw&currency=USD&components=buttons,card-fields"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<title>CHECKOUT — THE EGYPTIAN KING</title>
+<title>CHECKOUT — KHAWAGA</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/checkout.html">
 
@@ -207,7 +207,7 @@ body>header.scrolled img{transform:scale(.846)}
     <div class="toast-container"></div>
     <header id="main-header">
         <div class="nav-left"></div>
-        <a href="index.html" class="brand-logo"><img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King" class="logo-img"></a>
+        <a href="index.html" class="brand-logo"><img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="KHAWAGA" class="logo-img"></a>
         <div class="nav-actions">
             <a href="cart.html" class="icon-btn" aria-label="Cart">
                 <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -277,7 +277,7 @@ body>header.scrolled img{transform:scale(.846)}
   <div class="tek-footer-shell">
     <div class="tek-footer-grid">
       <div class="tek-footer-brand">
-        <img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King official logo" style="display:block;width:min(100%,230px);height:auto;max-height:42px;object-fit:contain;object-position:left center;margin:0 0 17px;filter:brightness(0) invert(1);">
+        <img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="KHAWAGA official logo" style="display:block;width:min(100%,230px);height:auto;max-height:42px;object-fit:contain;object-position:left center;margin:0 0 17px;filter:brightness(0) invert(1);">
         <p>Redefining luxury streetwear through historical grandeur and high-grade textile engineering. Designed in Cairo, worn worldwide.</p>
         <div class="tek-footer-socials">
           <a href="https://www.instagram.com/the_egyptian_king_official" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
@@ -314,9 +314,9 @@ body>header.scrolled img{transform:scale(.846)}
         <span class="tek-newsletter-status" aria-live="polite"></span>
       </div>
     </div>
-    <div class="tek-footer-watermark" aria-hidden="true">THE EGYPTIAN KING</div>
+    <div class="tek-footer-watermark" aria-hidden="true">KHAWAGA</div>
     <div class="tek-footer-bottom">
-      <span>© 2026 THE EGYPTIAN KING. ALL RIGHTS RESERVED.</span>
+      <span>© 2026 KHAWAGA. ALL RIGHTS RESERVED.</span>
       <div class="tek-payment-icons"><span>VISA</span><span>MC</span><span>AMEX</span></div>
     </div>
   </div>
@@ -337,8 +337,8 @@ body>header.scrolled img{transform:scale(.846)}
         </div>
     </div>
     <div id="receipt-capture-node" class="receipt-node">
-        <div class="watermark-bg">THE EGYPTIAN KING</div>
-        <div class="node-header"><h2>THE EGYPTIAN KING</h2><p class="node-tagline">OFFICIAL ORDER RECEIPT</p></div>
+        <div class="watermark-bg">KHAWAGA</div>
+        <div class="node-header"><h2>KHAWAGA</h2><p class="node-tagline">OFFICIAL ORDER RECEIPT</p></div>
         <hr class="node-divider">
         <div class="node-meta"><div><strong>Order ID:</strong> <span id="node-order-id">#EK-00000</span></div><div><strong>Date:</strong> <span id="node-order-date">---</span></div><div><strong>Payment:</strong> <span id="node-payment-method">---</span></div></div>
         <div class="node-customer"><p><strong>Customer:</strong> <span id="node-customer-name">---</span></p><p><strong>Phone:</strong> <span id="node-customer-phone">---</span></p><p><strong>Shipping:</strong> <span id="node-customer-address">---</span></p></div>
@@ -346,7 +346,7 @@ body>header.scrolled img{transform:scale(.846)}
         <div id="node-items-list" class="node-items"></div>
         <hr class="node-divider">
         <div class="node-total"><span>TOTAL PAID:</span><span id="node-total-price">E£0.00</span></div>
-        <div class="node-footer"><p>Thank you for shopping with THE EGYPTIAN KING.</p><p>Keep this receipt image for delivery verification.</p></div>
+        <div class="node-footer"><p>Thank you for shopping with KHAWAGA.</p><p>Keep this receipt image for delivery verification.</p></div>
     </div>
     <style>
     .receipt-overlay { position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); display:none; justify-content:center; align-items:center; z-index:99999; }
@@ -505,7 +505,7 @@ body>header.scrolled img{height:22px;max-height:22px}
                 const amount = Math.max(0, currentTotal - appliedDiscount);
                 if (!amount) return Promise.reject(new Error("Your cart total must be greater than zero."));
                 const usdAmount = (amount / 50).toFixed(2);
-                return actions.order.create({ purchase_units: [{ amount: { currency_code: 'USD', value: usdAmount }, description: 'THE EGYPTIAN KING order' }] });
+                return actions.order.create({ purchase_units: [{ amount: { currency_code: 'USD', value: usdAmount }, description: 'KHAWAGA order' }] });
             }
 
             if (cardContainer && !paypalRendered.card) {
