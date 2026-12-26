@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My Account — THE EGYPTIAN KING</title>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVG6CP5R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="description" content="Manage your THE EGYPTIAN KING account, saved addresses, and view your order history.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/account.html">
+<link rel="icon" type="image/png" href="https://i.postimg.cc/T2cfkDwB/c4ab82a2-8641-4cc5-ae5-f439e5238d43.png">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/T2cfkDwB/c4ab82a2-8641-4cc5-ae5-f439e5238d43.png">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg:#ffffff; --bg-alt:#faf9f7; --text-main:#0a0a0a; --text-muted:#6b6b6b;
+    --accent:#bfa15f; --accent-dark:#9a7f3e; --border:#e8e6e1;
+    --btn-bg:#0a0a0a; --btn-text:#fff; --sale:#c8102e;
+    --font-body:'Manrope',Arial,sans-serif;
+    --font-display:'Space Grotesk','Manrope',Arial,sans-serif;
+}
+    /* ===== MOBILE ANTI-SIDE-SCROLL FIX ===== */
+html, body { max-width:100vw; overflow-x:hidden; overflow-wrap:break-word; }
+*, *::before, *::after { max-width:100%; }
+img, video, svg, iframe, table, canvas { max-width:100%; height:auto; }
+pre, code { white-space:pre-wrap; word-break:break-word; }
+.grid, .product-grid, .footer-grid, .checkout-layout, .shop-layout, [style*="grid"] { max-width:100%; }
+.section, header, footer, section, main, aside, nav { max-width:100%; box-sizing:border-box; }
+@media (max-width:768px) {
+  body { font-size:16px; -webkit-text-size-adjust:100%; }
+  input, select, textarea { font-size:16px; } /* stops iOS zoom on focus */
+}
+/* ===== END FIX ===== */
+* { box-sizing:border-box; margin:0; padding:0; font-family:var(--font-body); -webkit-font-smoothing:antialiased; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { background:var(--bg); color:var(--text-main); overflow-x:hidden; width:100%; min-height:100vh; display:flex; flex-direction:column; }
+a { text-decoration:none; color:inherit; }
+
+/* Header */
+header { background:rgba(255,255,255,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.1rem clamp(1.2rem,5vw,3.5rem); display:flex; justify-content:center; align-items:center; position:sticky; top:0; z-index:100; }
+.logo-img { height:26px; width:auto; object-fit:contain; }
+
+/* Toast */
+.toast-container { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); z-index:10000; display:flex; flex-direction:column; gap:1rem; align-items:center; pointer-events:none; max-width:90%; }
+.toast-message { background:#0a0a0a; color:#fff; padding:1rem 2.5rem; border-radius:2px; font-weight:600; font-size:0.85rem; letter-spacing:0.5px; box-shadow:0 20px 40px rgba(0,0,0,0.25); opacity:0; transform:translateY(20px); transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1); text-align:center; word-wrap:break-word; border-left:3px solid var(--accent); }
+.toast-message.show { opacity:1; transform:translateY(0); }
+
+/* Account Container */
+.account-container { max-width:1000px; margin:4rem auto; padding:0 1.25rem; flex:1; }
+.account-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:3rem; border-bottom:1px solid var(--border); padding-bottom:2rem; flex-wrap:wrap; gap:1rem; }
+.account-header h1 { font-family:var(--font-display); font-size:1.8rem; font-weight:700; letter-spacing:-0.035em; text-transform:uppercase; }
+.logout-link { color:var(--sale); font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; cursor:pointer; transition:color 0.3s; }
+.logout-link:hover { color:var(--accent); }
+
+/* Dashboard Grid */
+.dashboard-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+.card { background:var(--bg-alt); border:1px solid var(--border); padding:2rem; border-radius:4px; }
+.card h2 { font-family:var(--font-display); font-size:1.1rem; font-weight:700; letter-spacing:-0.035em; text-transform:uppercase; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+
+/* Form */
+.form-group { margin-bottom:1rem; }
+.input-field { width:100%; padding:0.85rem 1rem; border:1px solid var(--border); border-radius:2px; font-size:0.85rem; font-family:var(--font-body); outline:none; transition:border-color 0.3s; background:#fff; }
+.input-field:focus { border-color:var(--text-main); }
+.btn-primary { width:100%; background:var(--btn-bg); color:var(--btn-text); padding:1rem; border:none; border-radius:2px; font-weight:700; font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; cursor:pointer; transition:all 0.35s ease; margin-top:1rem; }
+.btn-primary:hover { background:var(--accent); }
+
+/* Order History */
+.order-row { display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border); }
+.order-row:last-child { border-bottom:none; }
+.order-status { font-size:0.7rem; font-weight:800; padding:4px 8px; border-radius:2px; text-transform:uppercase; letter-spacing:1px; }
+.st-received { background:#f1f5f9; color:#334155; }
+.st-printing { background:#fef3c7; color:#d97706; }
+.st-dispatched { background:#e0f2fe; color:#0284c7; }
+.st-delivered { background:#dcfce7; color:#16a34a; }
+
+/* Footer */
+footer { background:#0a0a0a; color:#fff; padding:5rem 2rem 2rem; margin-top:4rem; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; max-width:1300px; margin:0 auto 3.5rem; }
+.footer-grid h5 { font-size:0.78rem; font-weight:800; text-transform:uppercase; margin-bottom:1.5rem; letter-spacing:2px; color:#fff; }
+.footer-grid ul { list-style:none; display:flex; flex-direction:column; gap:0.85rem; }
+.footer-grid a { color:#888; text-decoration:none; font-size:0.85rem; transition:color 0.3s, padding-left 0.3s; }
+.footer-grid a:hover { color:var(--accent); padding-left:5px; }
+.footer-brand p { color:#888; font-size:0.88rem; line-height:1.7; margin-top:1rem; max-width:340px; }
+.footer-socials { display:flex; gap:0.85rem; margin-top:1.5rem; }
+.footer-socials a { width:38px; height:38px; border:1px solid #333; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; font-size:0.85rem; transition:all 0.3s; }
+.footer-socials a:hover { background:var(--accent); border-color:var(--accent); transform:translateY(-2px); }
+.footer-bottom { border-top:1px solid #1c1c1c; padding-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; max-width:1300px; margin:0 auto; }
+.footer-bottom .copyright { color:#666; font-size:0.78rem; letter-spacing:0.5px; }
+.payment-icons { display:flex; gap:8px; align-items:center; }
+.payment-icon { background:#fff; color:#0a0a0a; padding:4px 8px; border-radius:3px; font-size:0.6rem; font-weight:800; letter-spacing:0.5px; }
+
+/* Responsive */
+@media (max-width:768px) {
+    .dashboard-grid { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; gap:2.5rem; }
+    .footer-bottom { justify-content:center; text-align:center; flex-direction:column; gap:1.5rem; }
+}
+@media (max-width:480px) {
+    .account-container { padding:0 1rem; margin:2rem auto; }
+    .footer-grid { grid-template-columns:1fr; gap:2rem; text-align:center; }
+    .footer-grid ul { align-items:center; }
+}
+</style>
+<style id="tek-footer-styles">
+.tek-footer{background:#08080b;color:#f4f3f7;padding:54px clamp(16px,4vw,54px) 22px;margin-top:0;font-family:inherit}
+.tek-footer-shell{position:relative;isolation:isolate;overflow:hidden;max-width:1440px;margin:0 auto;border:1px solid #292632;border-radius:18px;padding:clamp(28px,4vw,58px) clamp(22px,4vw,54px) 22px;background:#0c0b11}
+.tek-footer-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr 1.15fr 1.35fr;gap:clamp(22px,3vw,48px);padding-bottom:48px}
+.tek-footer-brand h3{font-size:17px;letter-spacing:2.1px;font-weight:800;margin:0 0 17px;color:#f7f5fa}
+.tek-footer-brand p,.tek-footer-contact p{color:#9995a3;font-size:13px;line-height:1.85;margin:0;max-width:330px}
+.tek-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.tek-footer-column h4{font-size:11px;letter-spacing:2px;font-weight:800;color:#a98bff;margin:2px 0 7px}
+.tek-footer-column>a{font-size:13px;line-height:1.5;color:#aaa6b2;text-decoration:none;transition:color .2s}
+.tek-footer-column>a:hover{color:#fff}
+.tek-footer-socials{display:flex;gap:10px;margin-top:23px}
+.tek-footer-socials a{height:34px;min-width:34px;padding:0 9px;border:1px solid #393542;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#d9d5e0;text-decoration:none;font-size:10px;font-weight:700}
+.tek-footer-socials a:hover{background:#a98bff;border-color:#a98bff;color:#100d17}
+.tek-footer-news-label{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#d8d1e7;margin-top:8px}
+.tek-footer-contact p{font-size:12px;margin-top:-7px}
+.tek-newsletter-form{display:flex;width:100%;max-width:340px;gap:7px;margin-top:3px}
+.tek-newsletter-form input{min-width:0;flex:1;width:100%;height:42px;border:1px solid #383341;border-radius:5px;background:#121018;color:#fff;padding:0 12px;font-size:12px;outline:none}
+.tek-newsletter-form input:focus{border-color:#a98bff}
+.tek-newsletter-form button{height:42px;padding:0 15px;border:0;border-radius:5px;background:#a98bff;color:#110d19;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.tek-newsletter-form button:disabled{opacity:.6;cursor:wait}
+.tek-newsletter-status{display:block;min-height:16px;color:#b9a5ff;font-size:11px;margin-top:7px}
+.tek-footer-watermark{position:relative;z-index:1;pointer-events:none;white-space:nowrap;text-align:center;font-size:clamp(34px,9.7vw,142px);line-height:.9;font-weight:900;letter-spacing:-.075em;color:rgba(255,255,255,.035);margin:-7px 0 27px;overflow:hidden}
+.tek-footer-bottom{position:relative;z-index:2;border-top:1px solid #292632;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#77727f;font-size:10px;letter-spacing:1px}
+.tek-payment-icons{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.tek-payment-icons span{border:1px solid #3a3542;border-radius:3px;padding:5px 7px;color:#c3becb;font-size:9px;font-weight:800;letter-spacing:.4px}
+.tek-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.tek-footer-grid{grid-template-columns:1fr 1fr}.tek-footer-brand{grid-column:1/-1}}
+@media(max-width:560px){.tek-footer{padding:30px 12px 14px}.tek-footer-shell{padding:25px 18px 18px;border-radius:13px}.tek-footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px;padding-bottom:30px}.tek-footer-brand{grid-column:1/-1}.tek-footer-contact{grid-column:1/-1}.tek-footer-watermark{font-size:12vw;margin:0 0 22px}.tek-footer-bottom{justify-content:center;text-align:center;flex-direction:column;font-size:9px}.tek-newsletter-form{max-width:none}}
+/* Main-site sticky, shrinking brand header */
+body>header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);transition:padding .3s ease}
+body>header img.logo-img{height:26px;width:auto;object-fit:contain;transition:height .3s ease}
+body>header.scrolled{padding: .85rem clamp(1.2rem,5vw,3.5rem)}
+body>header.scrolled img.logo-img{height:22px}
+
+/* Site-wide consistent sticky header + shrinking logo */
+body>header{position:sticky;top:0;z-index:1000;transition:padding .28s ease,background-color .28s ease,backdrop-filter .28s ease}
+body>header img{height:26px;max-height:26px;width:auto;object-fit:contain;transition:height .28s ease,max-height .28s ease,opacity .28s ease}
+body>header.scrolled img{height:22px;max-height:22px}
+</style>
+<style id="tek-smooth-logo-override">
+body>header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;box-sizing:border-box!important;z-index:10000!important;visibility:hidden}
+body>header.tek-fixed-visible{visibility:visible!important}
+body>header img{transform:scale(1);transform-origin:center;transition:transform .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),max-height .35s cubic-bezier(.22,.61,.36,1)}
+body>header.scrolled img{transform:scale(.846)}
+</style>
+</head>
+<body>
+    <header><a href="index.html"><img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King" class="logo-img"></a></header>
+    <div class="toast-container"></div>
+
+    <div class="account-container">
+        <div class="account-header">
+            <h1>My Account</h1>
+            <span class="logout-link" onclick="logoutUser()">Logout</span>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>Saved Address</h2>
+                <form onsubmit="saveAddress(event)">
+                    <div class="form-group"><input type="text" id="acc-fullname" class="input-field" placeholder="Full Name"></div>
+                    <div class="form-group"><input type="text" id="acc-phone" class="input-field" placeholder="Phone Number"></div>
+                    <div class="form-group"><input type="text" id="acc-address" class="input-field" placeholder="Street Address"></div>
+                    <div class="form-group"><input type="text" id="acc-city" class="input-field" placeholder="City"></div>
+                    <button type="submit" class="btn-primary">Save Details</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Order History</h2>
+                <div id="orders-list"><p style="color:var(--text-muted); font-size:0.85rem;">Loading orders...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="tek-footer" id="site-footer">
+  <div class="tek-footer-shell">
+    <div class="tek-footer-grid">
+      <div class="tek-footer-brand">
+        <img src="https://i.postimg.cc/K8TkjrC1/logo-words-transparent.png" alt="The Egyptian King official logo" style="display:block;width:min(100%,230px);height:auto;max-height:42px;object-fit:contain;object-position:left center;margin:0 0 17px;filter:brightness(0) invert(1);">
+        <p>Redefining luxury streetwear through historical grandeur and high-grade textile engineering. Designed in Cairo, worn worldwide.</p>
+        <div class="tek-footer-socials">
+          <a href="https://www.instagram.com/the_egyptian_king_official" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+          <a href="https://www.facebook.com/the.egyptian.king.official" aria-label="Facebook" target="_blank" rel="noopener">FB</a>
+          <a href="https://x.com/the_egyptian___?s=11" aria-label="X" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+      <div class="tek-footer-column">
+        <h4>MARKETPLACE</h4>
+        <a href="shop.html">All Products</a>
+        <a href="hoodies.html">Hoodies</a>
+        <a href="pants.html">Pants</a>
+        <a href="shop.html">New Arrivals</a>
+        <a href="shop.html">Best Sellers</a>
+      </div>
+      <div class="tek-footer-column">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+        <a href="index.html">Founders &amp; Leadership — OMAR GLELAH</a>
+        <a href="index.html">Our Story</a>
+        <a href="#site-footer">Contact</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div class="tek-footer-column tek-footer-contact">
+        <h4>CONTACT</h4>
+        <a href="mailto:2el.malek.2el.masry@gmail.com">2el.malek.2el.masry@gmail.com</a>
+        <span class="tek-footer-news-label">JOIN THE KINGDOM</span>
+        <p>Get updates on new drops and exclusive releases.</p>
+        <form class="tek-newsletter-form">
+          <label class="tek-sr-only" for="tek-news-footer">Your email address</label>
+          <input id="tek-news-footer" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe to newsletter">JOIN</button>
+        </form>
+        <span class="tek-newsletter-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tek-footer-watermark" aria-hidden="true">THE EGYPTIAN KING</div>
+    <div class="tek-footer-bottom">
+      <span>© 2026 THE EGYPTIAN KING. ALL RIGHTS RESERVED.</span>
+      <div class="tek-payment-icons"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span><span>APPLE PAY</span></div>
+    </div>
+  </div>
+</footer>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOtDF71w3oXICE04c9CGtz_prRHBnMq6c",
+            authDomain: "the-egyptian-king-68e45.firebaseapp.com",
+            projectId: "the-egyptian-king-68e45",
+            storageBucket: "the-egyptian-king-68e45.firebasestorage.app",
+            messagingSenderId: "94881816710",
+            appId: "1:94881816710:web:10fca569f1b43c583ab107",
+            measurementId: "G-ZR0FBN0PRV"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        function showToast(message) {
+            let container = document.querySelector('.toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.innerText = message;
+            container.appendChild(toast);
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => { toast.remove(); }, 400); }, 3000);
+        }
+
+        function logoutUser() {
+            auth.signOut().then(() => window.location.href = 'index.html');
+        }
+
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                loadUserData(user.uid);
+                loadUserOrders(user.uid);
+            }
+        });
+
+        function loadUserData(uid) {
+            db.collection('users').doc(uid).get().then(doc => {
+                if (doc.exists) {
+                    const d = doc.data();
+                    document.getElementById('acc-fullname').value = d.name || '';
+                    document.getElementById('acc-phone').value = d.phone || '';
+                    document.getElementById('acc-address').value = d.address || '';
+                    document.getElementById('acc-city').value = d.city || '';
+                }
+            });
+        }
+
+        function saveAddress(e) {
+            e.preventDefault();
+            const user = auth.currentUser;
+            const data = {
+                name: document.getElementById('acc-fullname').value,
+                phone: document.getElementById('acc-phone').value,
+                address: document.getElementById('acc-address').value,
+                city: document.getElementById('acc-city').value
+            };
+            db.collection('users').doc(user.uid).set(data, { merge: true })
+                .then(() => showToast("Address saved successfully!"))
+                .catch(err => showToast("Error saving address."));
+        }
+
+        function loadUserOrders(uid) {
+            const localAllOrders = JSON.parse(localStorage.getItem('allStoreOrders')) || [];
+            const userOrders = localAllOrders.filter(o => o.customer && o.customer.email === auth.currentUser.email);
+            
+            const listContainer = document.getElementById('orders-list');
+            if (userOrders.length === 0) {
+                listContainer.innerHTML = '<p style="color: var(--text-muted); font-size: 0.85rem;">You have no orders yet.</p>';
+                return;
+            }
+
+            listContainer.innerHTML = userOrders.map(o => `
+                <div class="order-row">
+                    <div>
+                        <strong style="font-size: 0.85rem; display:block; margin-bottom: 4px;">${o.orderId}</strong>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">${o.date} — ${o.customer ? o.customer.name : ''}</span>
+                    </div>
+                    <span class="order-status st-${o.status}">${o.status}</span>
+                </div>
+            `).join('');
+        }
+    </script>
+    <script src="auth.js"></script>
+<script src="newsletter.js"></script>
+
+<script>(function(){const h=document.querySelector('body>header');if(!h)return;const sync=()=>h.classList.toggle('scrolled',window.scrollY>50);sync();window.addEventListener('scroll',sync,{passive:true});})();</script>
+
+<script>(function(){const header=document.querySelector('body>header');if(!header)return;const update=()=>header.classList.toggle('scrolled',window.scrollY>50);update();window.addEventListener('scroll',update,{passive:true});})();</script>
+<script>(function(){const h=document.querySelector('body>header');if(!h)return;const spacer=document.createElement('div');spacer.setAttribute('aria-hidden','true');spacer.style.height=h.getBoundingClientRect().height+'px';spacer.style.pointerEvents='none';h.parentNode.insertBefore(spacer,h);let start=spacer.getBoundingClientRect().top+window.scrollY;const update=()=>{const active=window.scrollY>=start;h.classList.toggle('tek-fixed-visible',active);h.classList.toggle('scrolled',active&&window.scrollY>start+50)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',()=>{start=spacer.getBoundingClientRect().top+window.scrollY;spacer.style.height=h.getBoundingClientRect().height+'px';update()},{passive:true})})();</script>
+</body>
+</html>
+
